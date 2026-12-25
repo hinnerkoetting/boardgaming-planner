@@ -44,7 +44,7 @@
     <h2>Games:</h2>
 
 
-    <div v-for="(game, index) in event.games" :key="index" style="margin: 8px">
+    <div v-for="(game, index) in event.games" :key="game.game.id" style="margin: 8px">
       <GameEventGameCard :game="game.game" :game-group-id="gameGroupId" :gameStatus="game.gameStatus"
         :gameComment="game.comment" :withRateButton="true" :with-tag-button="true"
         :players="event.participants.map((p) => p.participant)" :gaming-event-id="gamingEventId"
@@ -222,10 +222,10 @@ async function onGameAdded(game: Game) {
 }
 
 function onGameRemoved(game: Game) {
-  event.value?.games.splice(
-    event.value?.games.findIndex((g) => g.game.id !== game.id),
-    1
-  )
+  const index = event.value?.games.findIndex((g) => g.game.id === game.id);
+  if (index !== undefined && index !== -1) {
+    event.value?.games.splice(index, 1);
+  }
 }
 
 async function editSingleEvent() {

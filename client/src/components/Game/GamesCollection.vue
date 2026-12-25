@@ -20,7 +20,7 @@
         @game-rating-deleted="onGameRatingDeleted" />
     </Dialog>
     <Dialog v-model:visible="tagWindowVisible" modal :header="selectedGame?.name">
-      <TagGameInGroupComponent :game="selectedGame!" :game-group-id="gameGroupId" @close="tagWindowVisible = false" />
+      <TagGameInGroupComponent :game="selectedGame!" :game-group-id="gameGroupId" @close="onTagDialogClosed" />
     </Dialog>
   </div>
 </template>
@@ -71,6 +71,7 @@ const emit = defineEmits<{
   (e: 'tagOpened'): void
   (e: 'gameRated'): void
   (e: 'gameRemoved', gameId: number): void
+  (e: 'tagDialogClosed'): void
 }>()
 
 const games: Ref<RatedGame[]> = ref(props.games)
@@ -112,6 +113,11 @@ function onGameRated(rating: Rating) {
 async function onClickRemoveGame(game: RatedGame) {
   await removeGameFromGroup(gameGroupId.value, game.id!)
   emit('gameRemoved', game.id!)
+}
+
+function onTagDialogClosed() {
+  tagWindowVisible.value = false;
+  emit('tagDialogClosed');
 }
 
 </script>
