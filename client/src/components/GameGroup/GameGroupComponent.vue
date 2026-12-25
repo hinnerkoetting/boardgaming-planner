@@ -9,7 +9,7 @@
       <span v-if="gameGroup?.type !== GameGroupType.PERSONAL && showSettingsButton()">
         &#183;
       </span>
-      <span v-if="showSettingsButton">
+      <span v-if="showSettingsButton()">
 
         <Button @click="settingsDialogVisible = true" variant="link" class="link">Settings</Button>
       </span>
