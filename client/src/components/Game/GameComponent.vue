@@ -54,7 +54,9 @@
               <!-- Prevent clicks from the splitbutton to be propaged to the card. -->
               <span @click.stop="">
                 <SplitButton :model="menuItems(game)" @click="$emit('game-tag-selected', game)" label="Tag"
-                  severity="secondary" />
+                  severity="secondary" v-if="showDeleteButton()" />
+                <Button @click="$emit('game-tag-selected', game)" label="Tag" severity="secondary"
+                  v-if="!showDeleteButton()">Tag</Button>
               </span>
 
             </div>

@@ -29,7 +29,7 @@
     <GamesCollection v-if="displayedGames.length > 0" :games="displayedGames" :game-group-id="gameGroupId"
       :withRateButton="isPartOfGroup" :withTagButton="isPartOfGroup" @ratingOpened="onDialogOpened"
       @game-rated="filterAndSort" :players="players" :lastVisitedGameGroup="lastVisitedGameGroup"
-      @game-removed="onGameRemoved" />
+      @game-removed="onGameRemoved" @tag-dialog-closed="filterAndSort" />
 
 
     <div v-if="gameGroup?.type === GameGroupType.PERSONAL">
