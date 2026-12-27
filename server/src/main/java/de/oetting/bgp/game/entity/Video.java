@@ -1,5 +1,6 @@
 package de.oetting.bgp.game.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -21,7 +22,8 @@ public class Video {
 
     private String source;
     @ManyToOne
-    @JoinColumn(name = "GAME_ID", insertable = false, updatable = false)
+    @JoinColumn(name = "GAME_ID", nullable = false, updatable = false)
+    @JsonBackReference
     private Game game;
 
     public Long getId() {

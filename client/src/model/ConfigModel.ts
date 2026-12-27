@@ -5,4 +5,4 @@ export class ConfigModel {
   ) { }
 }
 
-export type ConfigKey = 'bgg.importLanguages';
+export type ConfigKey = 'bgg.importVideoLanguages' | 'bgg.importVideoCategories';

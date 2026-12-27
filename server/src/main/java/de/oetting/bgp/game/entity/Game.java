@@ -70,7 +70,7 @@ public class Game {
     @JsonBackReference
     private Set<Game2GameGroupRelation> gameGroups;
 
-    @ManyToMany
+    @ManyToMany(fetch = jakarta.persistence.FetchType.EAGER)
     @JoinTable(name = "GAMES_2_TAGS",
             joinColumns =
             @JoinColumn(name = "GAME_ID", referencedColumnName = "ID"),

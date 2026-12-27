@@ -11,10 +11,18 @@
     <div>
       <div>
         <h2>Boardgamegeek Import</h2>
-        <h3>Languages to import</h3>
-        <InputText v-model="videoLanguages" class="full-width" />
-        <Button @click="updateVideoLanguage()">Update</Button>
+        <div>
+          <h3>Languages to import</h3>
+          <InputText v-model="videoLanguages" class="full-width" />
+          <Button @click="updateVideoLanguage()">Update</Button>
+        </div>
+        <div>
+          <h3>Categories to import</h3>
+          <InputText v-model="videoCategories" class="full-width" />
+          <Button @click="updateVideoCategories()">Update</Button>
+        </div>
       </div>
+
     </div>
   </div>
 </template>
@@ -29,16 +37,22 @@ import { updateConfig } from '@/services/api/ConfigApiService'
 
 const config: Ref<ConfigModel[]> = ref([] as ConfigModel[])
 const videoLanguages: Ref<string> = ref('[]')
+const videoCategories: Ref<string> = ref('[]')
 const errorMessage: Ref<string> = ref('')
 
 
 onMounted(async () => {
   config.value = await loadConfig(true)
-  videoLanguages.value = config.value.find((item) => item.key === 'bgg.importLanguages')?.value || '[]'
+  videoLanguages.value = config.value.find((item) => item.key === 'bgg.importVideoLanguages')?.value || '[]'
+  videoCategories.value = config.value.find((item) => item.key === 'bgg.importVideoCategories')?.value || '[]'
 })
 
 function updateVideoLanguage() {
-  update('bgg.importLanguages', videoLanguages.value)
+  update('bgg.importVideoLanguages', videoLanguages.value)
+}
+
+function updateVideoCategories() {
+  update('bgg.importVideoCategories', videoCategories.value)
 }
 
 function update(key: ConfigKey, value: string) {
@@ -50,7 +64,6 @@ function update(key: ConfigKey, value: string) {
     return item
   })
 }
-
 
 </script>
 

@@ -1,9 +1,12 @@
 package de.oetting.bgp.bgg.service;
 
+import de.oetting.bgp.config.service.ConfigService;
 import de.oetting.bgp.entities.Player;
 import de.oetting.bgp.exceptions.ConflictException;
 import de.oetting.bgp.game.entity.Game;
+import de.oetting.bgp.game.entity.VideoCategory;
 import de.oetting.bgp.game.repository.GameRepository;
+import de.oetting.bgp.game.repository.VideoRepository;
 import de.oetting.bgp.gamegroup.persistence.Game2GameGroupId;
 import de.oetting.bgp.gamegroup.persistence.Game2GameGroupRelation;
 import de.oetting.bgp.gamegroup.persistence.Game2GameGroupRepository;
@@ -25,6 +28,7 @@ import org.audux.bgg.response.Response;
 import org.audux.bgg.response.SearchResult;
 import org.audux.bgg.response.Thing;
 import org.audux.bgg.response.Things;
+import org.audux.bgg.response.Video;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,6 +50,8 @@ public class BggUpdateService {
 
     private static final Logger LOG = LoggerFactory.getLogger(BggUpdateService.class);
 
+    public static final String BGG_SOURCE = "BGG";
+
     @Autowired
     private GameRepository gameRepository;
 
@@ -63,6 +69,12 @@ public class BggUpdateService {
 
     @Autowired
     private RatingService ratingService;
+
+    @Autowired
+    private VideoRepository videoRepository;
+
+    @Autowired
+    private ConfigService configService;
 
     private final ThreadLocalRandom threadLocalRandom = ThreadLocalRandom.current();
 
@@ -234,7 +246,37 @@ public class BggUpdateService {
         game.setRecommendedNumberOfPlayers(getRecommendedNumberOfPlayers(fetchItem));
         findMatchingTags(fetchItem, globalTags)
                 .forEach(game::addGlobalTag);
-        return gameRepository.save(game);
+        game.getVideos().stream().filter(video -> BGG_SOURCE.equals(video.getSource()))
+                .forEach(videoRepository::delete);
+        List<String> languagesToImport = configService.getBggVideoLanguagesToImport();
+        List<String> categoriesToImport = configService.getBggVideoCategoriesToImport();
+        var savedGame = gameRepository.save(game);
+        var videos = fetchItem.getVideos().stream()
+                .filter(video -> shouldImportVideo(video, languagesToImport, categoriesToImport))
+                .map(video -> map(video, savedGame))
+                .toList();
+        for (int i = 0; i < videos.size(); i++) {
+            var video = videos.get(i);
+            video.setRank(i);
+            videoRepository.save(video);
+        }
+
+        return savedGame;
+    }
+
+    private boolean shouldImportVideo(Video video, List<String> languagesToImport, List<String> categoriesToImport) {
+        return languagesToImport.stream().anyMatch(language -> language.equalsIgnoreCase(video.getLanguage())) ||
+                categoriesToImport.stream().anyMatch(category -> category.equalsIgnoreCase(video.getCategory()));
+    }
+
+    private de.oetting.bgp.game.entity.Video map(Video bggVideo, Game game) {
+        var video = new de.oetting.bgp.game.entity.Video();
+        video.setSource(BGG_SOURCE);
+        video.setTitle(bggVideo.getTitle());
+        video.setUrl(bggVideo.getLink());
+        video.setCategory(VideoCategory.fromImportCode(bggVideo.getCategory()));
+        video.setGame(game);
+        return video;
     }
 
     private Set<Integer> getRecommendedNumberOfPlayers(Thing fetchItem) {

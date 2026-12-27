@@ -701,8 +701,9 @@
                                  referencedColumnNames="ID" referencedTableName="GAMING_EVENT" validate="true"/>
     </changeSet>
 
-    <changeSet id="videos" author="Hinnerk">
-        <createTable tableName="VIDEO">
+    <changeSet id="video" author="Hinnerk">
+        <validCheckSum>ANY</validCheckSum>
+        <createTable tableName="VIDEO" ifNotExists="true">
             <column name="ID" type="BIGINT" autoIncrement="true">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
@@ -710,7 +711,7 @@
             <column name="CATEGORY" type="VARCHAR(255)"/>
             <column name="URL" type="VARCHAR(255)"/>
             <column name="RANK" type="INT"/>
-            <column name="SOURCE" type="INT"/>
+            <column name="SOURCE" type="VARCHAR(255)"/>
             <column name="GAME_ID" type="BIGINT">
                 <constraints nullable="false"/>
             </column>
@@ -725,20 +726,25 @@
     </changeSet>
 
     <changeSet id="config" author="Hinnerk">
-        <createTable tableName="CONFIG">
+        <validCheckSum>ANY</validCheckSum>
+        <createTable tableName="CONFIG" ifNotExists="true">
             <column name="CONFIG_KEY" type="VARCHAR(255)">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
             <column name="CONFIG_VALUE" type="VARCHAR(1000)"/>
         </createTable>
         <addUniqueConstraint tableName="config" columnNames="CONFIG_KEY"/>
+        <createSequence sequenceName="VIDEO_SEQ" incrementBy="50"/>
     </changeSet>
 
-    <changeSet id="config-initialdata" author="Hinnerk">
-        <validCheckSum>ANY</validCheckSum>
+    <changeSet id="config_initial" author="Hinnerk">
         <insert tableName="CONFIG">
-            <column name="CONFIG_KEY" value="bgg.importLanguages"/>
-            <column name="CONFIG_VALUE" value="['English]"/>
+            <column name="CONFIG_KEY" value="bgg.importVideoLanguages"/>
+            <column name="CONFIG_VALUE" value='["English"]'/>
+        </insert>
+        <insert tableName="CONFIG">
+            <column name="CONFIG_KEY" value="bgg.importVideoCategories"/>
+            <column name="CONFIG_VALUE" value='["Review", "Instructional", "Humor"]'/>
         </insert>
     </changeSet>
 

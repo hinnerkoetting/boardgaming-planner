@@ -1,5 +1,6 @@
 package de.oetting.bgp.game.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import de.oetting.bgp.game.entity.Game;
 import de.oetting.bgp.game.entity.VideoCategory;
 
@@ -11,6 +12,7 @@ public class VideoModel {
     private VideoCategory category;
     private String url;
 
+    @JsonBackReference
     private Game game;
 
     public int getRank() {

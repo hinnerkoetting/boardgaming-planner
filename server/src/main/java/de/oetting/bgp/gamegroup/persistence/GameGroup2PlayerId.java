@@ -1,6 +1,7 @@
 package de.oetting.bgp.gamegroup.persistence;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 public class GameGroup2PlayerId implements Serializable {
 
@@ -29,5 +30,17 @@ public class GameGroup2PlayerId implements Serializable {
 
     public void setGameGroupId(Long gameGroupId) {
         this.gameGroupId = gameGroupId;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        GameGroup2PlayerId that = (GameGroup2PlayerId) o;
+        return Objects.equals(playerId, that.playerId) && Objects.equals(gameGroupId, that.gameGroupId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(playerId, gameGroupId);
     }
 }

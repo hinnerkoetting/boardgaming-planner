@@ -1,7 +1,7 @@
 package de.oetting.bgp.game.entity;
 
 public enum VideoCategory {
-    
+
     REVIEW("Review"),
     SESSION("Session"),
     INSTRUCTIONAL("Instructional"),
@@ -18,5 +18,14 @@ public enum VideoCategory {
 
     public String getImportCode() {
         return importCode;
+    }
+
+    public static VideoCategory fromImportCode(String importCode) {
+        for (VideoCategory category : VideoCategory.values()) {
+            if (category.getImportCode().equals(importCode)) {
+                return category;
+            }
+        }
+        return OTHER;
     }
 }

@@ -1,6 +1,7 @@
 package de.oetting.bgp.config.controller;
 
 import de.oetting.bgp.config.entity.Config;
+import de.oetting.bgp.config.entity.ConfigKey;
 import de.oetting.bgp.config.model.ConfigConverter;
 import de.oetting.bgp.config.model.ConfigModel;
 import de.oetting.bgp.config.repository.ConfigRepository;
@@ -43,6 +44,9 @@ public class ConfigController {
     @PreAuthorize(Role.HAS_ROLE_ADMIN)
     @Transactional
     public void create(ConfigModel config) {
+        if (!ConfigKey.isValidKey(config.getKey())) {
+            throw new UnprocessableEntityException("Invalid key: " + config.getKey());
+        }
         var entity = new Config();
         entity.setKey(config.getKey());
         entity.setValue(config.getValue());
@@ -56,6 +60,9 @@ public class ConfigController {
     public void update(@PathVariable String key, @RequestBody ConfigModel config) {
         if (!key.equals(config.getKey())) {
             throw new UnprocessableEntityException("Key in path and body must be the same");
+        }
+        if (!ConfigKey.isValidKey(config.getKey())) {
+            throw new UnprocessableEntityException("Invalid key: " + config.getKey());
         }
         var entity = new Config();
         entity.setKey(config.getKey());
