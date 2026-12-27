@@ -21,7 +21,7 @@ public class Video {
 
     private String source;
     @ManyToOne
-    @JoinColumn(name = "GAMES_ID", insertable = false, updatable = false)
+    @JoinColumn(name = "GAME_ID", insertable = false, updatable = false)
     private Game game;
 
     public Long getId() {

@@ -26,6 +26,7 @@ public class RootController {
             "/gameGroup/**",
             "/admin/**",
             "/game/**",
+            "/personalCollection/**"
     })
     @ResponseBody
     public Resource respondForVueRoutes() throws URISyntaxException {
