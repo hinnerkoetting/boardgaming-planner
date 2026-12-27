@@ -11,16 +11,21 @@ import Aura from '@primevue/themes/aura'
 import ToastService from 'primevue/toastservice'
 import type { State } from 'vue-state'
 import type { TagModel } from './model/TagModel'
+import type { ConfigModel } from './model/ConfigModel.ts'
 
 const store = createStore({
   state() {
     return {
-      allTags: []
+      allTags: [],
+      config: []
     }
   },
   mutations: {
     updateTags(state: State, newData: TagModel[]) {
       state.allTags = newData
+    },
+    updateConfig(state: State, newData: ConfigModel[]) {
+      state.config = newData;
     }
   }
 })

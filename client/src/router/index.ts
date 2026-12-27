@@ -99,6 +99,11 @@ const router = createRouter({
       path: '/admin/tags',
       name: 'adminTags',
       component: () => import('../views/Admin/TagView.vue')
+    },
+    {
+      path: '/admin/config',
+      name: 'adminConfig',
+      component: () => import('../views/Admin/Config.vue')
     }
   ]
 })

@@ -1,5 +1,6 @@
 package de.oetting.bgp.config.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 
@@ -7,9 +8,11 @@ import jakarta.persistence.Id;
 public class Config {
 
     @Id
+    @Column(name = "CONFIG_KEY")
     private String key;
+    @Column(name = "CONFIG_VALUE")
     private String value;
-    
+
     public String getKey() {
         return key;
     }

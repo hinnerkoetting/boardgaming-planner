@@ -45,7 +45,7 @@ function fixSourceMaps(): Plugin {
         return
       }
       currentInterval = setInterval(function () {
-        const nodeModulesPath = path.join(__dirname, 'node_modules', '.vite', 'deps')
+        const nodeModulesPath = path.join(import.meta.dirname, 'node_modules', '.vite', 'deps')
         if (fs.existsSync(nodeModulesPath)) {
           clearInterval(currentInterval)
           currentInterval = null

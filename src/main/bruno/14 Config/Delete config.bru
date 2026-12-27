@@ -1,0 +1,26 @@
+meta {
+  name: Delete config
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{server}}/api/config/{{key}}
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{access_token}}
+}
+
+vars:pre-request {
+  key: bgg.importLanguages
+  value: ['English']
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

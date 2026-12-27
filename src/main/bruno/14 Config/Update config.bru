@@ -1,0 +1,33 @@
+meta {
+  name: Update config
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{server}}/api/config/{{key}}
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{access_token}}
+}
+
+body:json {
+  {
+    "key": "{{key}}",
+    "value": "{{value}}"
+  }
+}
+
+vars:pre-request {
+  key: bgg.importLanguages
+  value: ['English']
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

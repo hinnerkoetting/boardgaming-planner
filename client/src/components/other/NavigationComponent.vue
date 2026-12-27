@@ -115,6 +115,12 @@ const items: Ref<MenuItem[]> = ref([
         command: () => {
           router.push({ name: 'adminTags' })
         }
+      },
+      {
+        label: 'Config',
+        command: () => {
+          router.push({ name: 'adminConfig' })
+        }
       }
     ]
   }

@@ -724,4 +724,22 @@
         <addUniqueConstraint tableName="VIDEO" columnNames="GAME_ID,RANK"/>
     </changeSet>
 
+    <changeSet id="config" author="Hinnerk">
+        <createTable tableName="CONFIG">
+            <column name="CONFIG_KEY" type="VARCHAR(255)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="CONFIG_VALUE" type="VARCHAR(1000)"/>
+        </createTable>
+        <addUniqueConstraint tableName="config" columnNames="CONFIG_KEY"/>
+    </changeSet>
+
+    <changeSet id="config-initialdata" author="Hinnerk">
+        <validCheckSum>ANY</validCheckSum>
+        <insert tableName="CONFIG">
+            <column name="CONFIG_KEY" value="bgg.importLanguages"/>
+            <column name="CONFIG_VALUE" value="['English]"/>
+        </insert>
+    </changeSet>
+
 </databaseChangeLog>

@@ -7,7 +7,8 @@ declare module 'vuex' {
 
 declare module 'vue-state' {
   interface State {
-    allTags: TagModel[]
+    allTags: TagModel[],
+    config: ConfigModel[]
   }
 
   interface ComponentCustomProperties {
