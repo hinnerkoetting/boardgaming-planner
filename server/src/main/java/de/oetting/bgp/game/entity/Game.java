@@ -5,12 +5,24 @@ import com.fasterxml.jackson.annotation.JsonBackReference;
 import de.oetting.bgp.gamegroup.persistence.Game2GameGroupRelation;
 import de.oetting.bgp.gamegroup.persistence.GameGroupEntity;
 import de.oetting.bgp.tags.entity.TagEntity;
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import org.hibernate.validator.constraints.Length;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Entity
@@ -65,6 +77,10 @@ public class Game {
             inverseJoinColumns =
             @JoinColumn(name = "TAG_ID", referencedColumnName = "ID"))
     private Set<TagEntity> globalTags = new HashSet<>();
+
+    @OneToMany(mappedBy = "game")
+    @JsonBackReference
+    private Set<Video> videos = new HashSet<>();
 
     public Long getId() {
         return id;
@@ -193,4 +209,9 @@ public class Game {
                 .map(Object::toString)
                 .collect(Collectors.joining(","));
     }
+
+    public Set<Video> getVideos() {
+        return videos;
+    }
+
 }

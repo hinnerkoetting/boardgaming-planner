@@ -16,7 +16,15 @@ import de.oetting.bgp.tags.entity.TagType;
 import de.oetting.bgp.tags.repository.TagRepository;
 import org.audux.bgg.BggClient;
 import org.audux.bgg.common.ThingType;
-import org.audux.bgg.response.*;
+import org.audux.bgg.response.Collection;
+import org.audux.bgg.response.CollectionItem;
+import org.audux.bgg.response.NumberOfPlayersPoll;
+import org.audux.bgg.response.NumberOfPlayersResults;
+import org.audux.bgg.response.PollResult;
+import org.audux.bgg.response.Response;
+import org.audux.bgg.response.SearchResult;
+import org.audux.bgg.response.Thing;
+import org.audux.bgg.response.Things;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +33,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
-import java.lang.Thread;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
@@ -73,7 +80,7 @@ public class BggUpdateService {
 
     public Optional<Game> importFromBgg(int bggId) {
         try {
-            Response<Things> things = BggClient.things(new Integer[]{bggId}, new ThingType[]{}, false, false, false, false, false).callAsync().get();
+            Response<Things> things = BggClient.things(new Integer[]{bggId}, new ThingType[]{}, true, false, true, false, false).callAsync().get();
             if (things.isError() || things.getData() == null || things.getData().getThings().isEmpty()) {
                 LOG.error("Fetch from BGG did not find anything for {}", bggId);
                 return Optional.empty();

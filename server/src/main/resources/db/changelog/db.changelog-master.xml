@@ -701,4 +701,27 @@
                                  referencedColumnNames="ID" referencedTableName="GAMING_EVENT" validate="true"/>
     </changeSet>
 
+    <changeSet id="videos" author="Hinnerk">
+        <createTable tableName="VIDEO">
+            <column name="ID" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="TITLE" type="VARCHAR(255)"/>
+            <column name="CATEGORY" type="VARCHAR(255)"/>
+            <column name="URL" type="VARCHAR(255)"/>
+            <column name="RANK" type="INT"/>
+            <column name="SOURCE" type="INT"/>
+            <column name="GAME_ID" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint baseColumnNames="GAME_ID" baseTableName="VIDEO"
+                                 constraintName="VIDEO_GAME_ID_FK" deferrable="false"
+                                 initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT"
+                                 referencedColumnNames="ID" referencedTableName="GAME" validate="true"/>
+
+        <addUniqueConstraint tableName="VIDEO" columnNames="GAME_ID,RANK"/>
+    </changeSet>
+
 </databaseChangeLog>

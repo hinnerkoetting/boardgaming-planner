@@ -14,6 +14,7 @@ public class GameConverter {
         model.setMaxPlayers(game.getMaxPlayers());
         model.setBestNumberOfPlayers(game.getBestNumberOfPlayers().stream().toList());
         model.setRecommendedNumberOfPlayers(game.getRecommendedNumberOfPlayers().stream().toList());
+        model.setVideos(game.getVideos().stream().map(VideoConverter::convert).toList());
         return model;
     }
 }

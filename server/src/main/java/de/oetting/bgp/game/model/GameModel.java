@@ -15,6 +15,7 @@ public class GameModel {
     private String url;
     private List<Integer> recommendedNumberOfPlayers;
     private List<Integer> bestNumberOfPlayers;
+    private List<VideoModel> videos;
 
     public Long getId() {
         return id;
@@ -102,5 +103,13 @@ public class GameModel {
 
     public void setBestNumberOfPlayers(List<Integer> bestNumberOfPlayers) {
         this.bestNumberOfPlayers = bestNumberOfPlayers;
+    }
+
+    public List<VideoModel> getVideos() {
+        return videos;
+    }
+
+    public void setVideos(List<VideoModel> videos) {
+        this.videos = videos;
     }
 }
