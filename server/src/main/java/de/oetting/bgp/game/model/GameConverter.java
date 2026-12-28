@@ -11,7 +11,10 @@ public class GameConverter {
         model.setId(game.getId());
         model.setImageUrl(game.getImageUrl());
         model.setName(game.getName());
+        model.setMinPlayers(game.getMinPlayers());
         model.setMaxPlayers(game.getMaxPlayers());
+        model.setPlayingTimeMinutes(game.getPlayingTimeMinutes());
+        model.setUrl(game.getUrl());
         model.setBestNumberOfPlayers(game.getBestNumberOfPlayers().stream().toList());
         model.setRecommendedNumberOfPlayers(game.getRecommendedNumberOfPlayers().stream().toList());
         model.setVideos(game.getVideos().stream().map(VideoConverter::convert).toList());

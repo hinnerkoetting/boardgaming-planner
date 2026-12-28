@@ -1,5 +1,7 @@
 <template>
-  <div />
+  <div>
+    {{ video.title }}
+  </div>
 </template>
 
 <script setup lang="ts">
