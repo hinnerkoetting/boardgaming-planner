@@ -17,6 +17,7 @@ import de.oetting.bgp.rating.controller.RatingService;
 import de.oetting.bgp.tags.entity.TagEntity;
 import de.oetting.bgp.tags.entity.TagType;
 import de.oetting.bgp.tags.repository.TagRepository;
+import jakarta.persistence.EntityManager;
 import org.audux.bgg.BggClient;
 import org.audux.bgg.common.ThingType;
 import org.audux.bgg.response.Collection;
@@ -75,6 +76,9 @@ public class BggUpdateService {
 
     @Autowired
     private ConfigService configService;
+
+    @Autowired
+    private EntityManager entityManager;
 
     private final ThreadLocalRandom threadLocalRandom = ThreadLocalRandom.current();
 
@@ -199,7 +203,7 @@ public class BggUpdateService {
 
     private Optional<Game> updateGame(Game game, SearchResult item, List<TagEntity> globalTags) {
         try {
-            Response<Things> things = BggClient.things(new Integer[]{item.getId()}, new ThingType[]{}, false, false, false, false, false).callAsync().get();
+            Response<Things> things = BggClient.things(new Integer[]{item.getId()}, new ThingType[]{}, true, false, true, false, false).callAsync().get();
             if (things.isError() || things.getData() == null || things.getData().getThings().isEmpty()) {
                 LOG.error("Fetch from BGG did not find anything for {}", item.getId());
                 return Optional.empty();
@@ -248,6 +252,9 @@ public class BggUpdateService {
                 .forEach(game::addGlobalTag);
         game.getVideos().stream().filter(video -> BGG_SOURCE.equals(video.getSource()))
                 .forEach(videoRepository::delete);
+        entityManager.flush();
+        game.getVideos().clear();
+
         List<String> languagesToImport = configService.getBggVideoLanguagesToImport();
         List<String> categoriesToImport = configService.getBggVideoCategoriesToImport();
         var savedGame = gameRepository.save(game);
@@ -265,7 +272,7 @@ public class BggUpdateService {
     }
 
     private boolean shouldImportVideo(Video video, List<String> languagesToImport, List<String> categoriesToImport) {
-        return languagesToImport.stream().anyMatch(language -> language.equalsIgnoreCase(video.getLanguage())) ||
+        return languagesToImport.stream().anyMatch(language -> language.equalsIgnoreCase(video.getLanguage())) &&
                 categoriesToImport.stream().anyMatch(category -> category.equalsIgnoreCase(video.getCategory()));
     }
 

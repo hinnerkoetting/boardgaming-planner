@@ -2,6 +2,8 @@ package de.oetting.bgp.game.entity;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -17,6 +19,7 @@ public class Video {
     private int rank;
 
     private String title;
+    @Enumerated(EnumType.STRING)
     private VideoCategory category;
     private String url;
 

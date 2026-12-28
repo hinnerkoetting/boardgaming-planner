@@ -2,13 +2,13 @@ package de.oetting.bgp.game.entity;
 
 public enum VideoCategory {
 
-    REVIEW("Review"),
-    SESSION("Session"),
-    INSTRUCTIONAL("Instructional"),
-    INTERVIEW("Interview"),
-    UNBOXING("Unboxing"),
-    HUMOR("Humor"),
-    OTHER("Other");
+    REVIEW("review"),
+    SESSION("session"),
+    INSTRUCTIONAL("instructional"),
+    INTERVIEW("interview"),
+    UNBOXING("unboxing"),
+    HUMOR("humor"),
+    OTHER("other");
 
     private final String importCode;
 
