@@ -5,6 +5,8 @@ import de.oetting.bgp.bgg.service.BggUpdateService;
 import de.oetting.bgp.exceptions.BadRequestException;
 import de.oetting.bgp.exceptions.ConflictException;
 import de.oetting.bgp.game.entity.Game;
+import de.oetting.bgp.game.model.GameConverter;
+import de.oetting.bgp.game.model.GameModel;
 import de.oetting.bgp.game.repository.GameRepository;
 import de.oetting.bgp.security.Role;
 import jakarta.transaction.Transactional;
@@ -52,11 +54,12 @@ public class BGGController {
 
     @PutMapping(path = "/sync/game/{gameId}")
     @Transactional
-    public Game syncGameFromBgg(@PathVariable("gameId") long gameId) {
+    public GameModel syncGameFromBgg(@PathVariable("gameId") long gameId) {
         Game game = gameRepository.findById(gameId).orElseThrow();
 
         try {
             return bggUpdateService.updateGame(game)
+                    .map(GameConverter::convert)
                     .orElseThrow(() -> new ConflictException("Could not sync game"));
         } catch (Exception e) {
             throw new ConflictException(e.getMessage());
