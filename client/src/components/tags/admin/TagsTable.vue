@@ -1,19 +1,52 @@
 <template>
   <div>
-    <DataTable :value="allTags" tableStyle="min-width: 50rem">
-      <Column field="id" header="ID"></Column>
-      <Column field="description" header="Description"> </Column>
-      <Column field="ranking" header="Order"> </Column>
-      <Column field="type" header="Type"> </Column>
+    <DataTable
+      :value="allTags"
+      table-style="min-width: 50rem"
+    >
+      <Column
+        field="id"
+        header="ID"
+      />
+      <Column
+        field="description"
+        header="Description"
+      />
+      <Column
+        field="ranking"
+        header="Order"
+      />
+      <Column
+        field="type"
+        header="Type"
+      />
       <Column header="Actions">
         <template #body="slotProps">
-          <Button @click="onClickEdit(slotProps.data)" severity="info"> Edit </Button>
-          <Button @click="onClickDelete(slotProps.data)" severity="danger"> Delete </Button>
+          <Button
+            @click="onClickEdit(slotProps.data)"
+            severity="info"
+          >
+            Edit
+          </Button>
+          <Button
+            @click="onClickDelete(slotProps.data)"
+            severity="danger"
+          >
+            Delete
+          </Button>
         </template>
       </Column>
     </DataTable>
-    <Dialog v-model:visible="editDialogVisible" modal header="Edit tag">
-      <EditOrCreateTagComponent mode="EDIT" :tag="selectedTag" @tag-added="onTagEdited" />
+    <Dialog
+      v-model:visible="editDialogVisible"
+      modal
+      header="Edit tag"
+    >
+      <EditOrCreateTagComponent
+        mode="EDIT"
+        :tag="selectedTag!"
+        @tag-added="onTagEdited"
+      />
     </Dialog>
   </div>
 </template>

@@ -3,7 +3,7 @@
     <h1>All tags</h1>
     <div>
       <TagsTable :tags="tags" />
-      <CreateTagComponent v-on:tag-added="onTagAdded" />
+      <CreateTagComponent @tag-added="onTagAdded" />
     </div>
   </div>
 </template>

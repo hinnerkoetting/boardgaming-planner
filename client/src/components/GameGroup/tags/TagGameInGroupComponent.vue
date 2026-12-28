@@ -1,30 +1,50 @@
 <template>
   <div>
-    <Message v-if="errorMessage" severity="error" class="full-width">{{ errorMessage }}</Message>
+    <Message
+      v-if="errorMessage"
+      severity="error"
+      class="full-width"
+    >
+      {{ errorMessage }}
+    </Message>
 
     <h3>Group</h3>
-    <div v-for="tag in groupTags" :key="tag.id" class="one-filter">
+    <div
+      v-for="tag in groupTags"
+      :key="tag.id"
+      class="one-filter"
+    >
       <Checkbox
         v-model="tag.selected"
         binary
-        :inputId="'tag_' + tag.id"
+        :input-id="'tag_' + tag.id"
         @value-change="toggleGroupTagSelection(tag)"
-      ></Checkbox>
+      />
       <label :for="'tag_' + tag.id">{{ tag.description }}</label>
     </div>
 
     <h3>Me</h3>
-    <div v-for="tag in myPlayerTags" :key="tag.id" class="one-filter">
+    <div
+      v-for="tag in myPlayerTags"
+      :key="tag.id"
+      class="one-filter"
+    >
       <Checkbox
         v-model="tag.selected"
         binary
-        :inputId="'tag_' + tag.id"
+        :input-id="'tag_' + tag.id"
         @value-change="togglePlayerTagSelection(tag)"
-      ></Checkbox>
+      />
       <label :for="'tag_' + tag.id">{{ tag.description }}</label>
     </div>
 
-    <Button style="margin-top: 16px" @click.stop="$emit('close')" severity="primary">OK</Button>
+    <Button
+      style="margin-top: 16px"
+      @click.stop="$emit('close')"
+      severity="primary"
+    >
+      OK
+    </Button>
   </div>
 </template>
 

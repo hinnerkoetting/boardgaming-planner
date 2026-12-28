@@ -8,7 +8,7 @@
           name="username"
           placeholder="Name"
           autocomplete="given-name"
-          v-on:keyup.enter="onStartRegister"
+          @keyup.enter="onStartRegister"
           v-model="nameModel"
         />
         <InputText
@@ -16,10 +16,12 @@
           placeholder="Password"
           autocomplete="new-password"
           type="password"
-          v-on:keyup.enter="onStartRegister"
+          @keyup.enter="onStartRegister"
           v-model="passwordModel"
         />
-        <Button @click="onStartRegister">Register</Button>
+        <Button @click="onStartRegister">
+          Register
+        </Button>
       </div>
     </div>
   </div>

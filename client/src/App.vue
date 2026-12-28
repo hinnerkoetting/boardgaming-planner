@@ -10,7 +10,7 @@ import Toast from 'primevue/toast'
       <NavigationComponent />
     </div>
   </header>
-  <br />
+  <br>
   <RouterView />
   <Toast />
 </template>

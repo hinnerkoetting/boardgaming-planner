@@ -5,49 +5,79 @@
         :src="game.imageUrl"
         class="image"
         style="max-width: min(100%, 600px)"
-        imageStyle="max-width: 100%"
+        image-style="max-width: 100%"
       />
       <div class="row">
-        <div :class="showExpandedDescription ? '' : 'summary'" @click="onClickDescription">
+        <div
+          :class="showExpandedDescription ? '' : 'summary'"
+          @click="onClickDescription"
+        >
           {{ htmlDecode(game.description) }}
         </div>
-        <Button link class="expandButton nopadding" @click="onClickDescription">{{
-          showExpandedDescription ? 'Collapse' : 'Expand'
-        }}</Button>
+        <Button
+          link
+          class="expandButton nopadding"
+          @click="onClickDescription"
+        >
+          {{
+            showExpandedDescription ? 'Collapse' : 'Expand'
+          }}
+        </Button>
       </div>
-      <div class="row" v-if="game.minPlayers && game.maxPlayers">
+
+      <div
+        class="row"
+        v-if="game.minPlayers && game.maxPlayers"
+      >
         <div class="title">
           {{ game.minPlayers }} - {{ game.maxPlayers }}
-          <span v-if="showExpandedPlayerNumber"
-            ><br />
-            {{ game.bestNumberOfPlayers.join(', ') }} <br />
+          <span v-if="showExpandedPlayerNumber"><br>
+            {{ game.bestNumberOfPlayers.join(', ') }} <br>
             {{ game.recommendedNumberOfPlayers.join(', ') }}
           </span>
         </div>
         <div>
           players
-          <Button link class="expandButton nopadding" @click="onClickTogglePlayers">{{
-            showExpandedPlayerNumber ? 'Collapse' : 'Expand'
-          }}</Button>
+          <Button
+            link
+            class="expandButton nopadding"
+            @click="onClickTogglePlayers"
+          >
+            {{
+              showExpandedPlayerNumber ? 'Collapse' : 'Expand'
+            }}
+          </Button>
           <span v-if="showExpandedPlayerNumber">
-            <br />
+            <br>
             best
-            <br />
+            <br>
             recommended
           </span>
         </div>
       </div>
-      <div class="row" v-if="game.playingTimeMinutes">
-        <div class="title">{{ game.playingTimeMinutes }}</div>
+      <div
+        class="row"
+        v-if="game.playingTimeMinutes"
+      >
+        <div class="title">
+          {{ game.playingTimeMinutes }}
+        </div>
         <div>minutes playing time</div>
       </div>
-      <div class="row" v-if="game.url">
-        <a :href="game.url" target="_blank">Further information</a>
+      <div
+        class="row"
+        v-if="game.url"
+      >
+        <a
+          :href="game.url"
+          target="_blank"
+        >Further information</a>
       </div>
-      <div class="row" v-if="game.url">
-        <RouterLink :to="{ name: 'gameStatistics', params: { gameId: game.id } }"
-          >Statistics</RouterLink
-        >
+      <div
+        class="row"
+        v-if="game.url"
+      >
+        <RouterLink :to="{ name: 'gameStatistics', params: { gameId: game.id } }">Statistics</RouterLink>
       </div>
     </div>
   </div>

@@ -1,23 +1,63 @@
 <template>
   <div class="numberOfPlayers">
-    <div class="filterHeader">Player count</div>
+    <div class="filterHeader">
+      Player count
+    </div>
     <div class="filterContent">
-      <InputNumber v-model="numberOfPlayers" showButtons class="numberOfPlayersInput" :min="1" :max="99"
-        @update:model-value="filter" />
-      <br />
+      <InputNumber
+        v-model="numberOfPlayers"
+        show-buttons
+        class="numberOfPlayersInput"
+        :min="1"
+        :max="99"
+        @update:model-value="filter"
+      />
+      <br>
     </div>
     <div class="playerFilterChoice">
-      <RadioButton v-model="playerFilterType" inputId="BEST" value="BEST" @change="filter" />
-      <label for="BEST" class="playerFilterLabel">Best</label>
+      <RadioButton
+        v-model="playerFilterType"
+        input-id="BEST"
+        value="BEST"
+        @change="filter"
+      />
+      <label
+        for="BEST"
+        class="playerFilterLabel"
+      >Best</label>
 
-      <RadioButton v-model="playerFilterType" inputId="RECOMMENDED" value="RECOMMENDED" @change="filter" />
-      <label for="RECOMMENDED" class="playerFilterLabel">Recommended</label>
+      <RadioButton
+        v-model="playerFilterType"
+        input-id="RECOMMENDED"
+        value="RECOMMENDED"
+        @change="filter"
+      />
+      <label
+        for="RECOMMENDED"
+        class="playerFilterLabel"
+      >Recommended</label>
 
-      <RadioButton v-model="playerFilterType" inputId="PLAYABLE" value="PLAYABLE" @change="filter" />
-      <label for="PLAYABLE" class="playerFilterLabel">Playable</label>
+      <RadioButton
+        v-model="playerFilterType"
+        input-id="PLAYABLE"
+        value="PLAYABLE"
+        @change="filter"
+      />
+      <label
+        for="PLAYABLE"
+        class="playerFilterLabel"
+      >Playable</label>
 
-      <RadioButton v-model="playerFilterType" inputId="OFF" value="OFF" @change="filter" />
-      <label for="OFF" class="playerFilterLabel">Any</label>
+      <RadioButton
+        v-model="playerFilterType"
+        input-id="OFF"
+        value="OFF"
+        @change="filter"
+      />
+      <label
+        for="OFF"
+        class="playerFilterLabel"
+      >Any</label>
     </div>
   </div>
 </template>
@@ -29,7 +69,10 @@ const numberOfPlayers = defineModel('numberOfPlayers', {
   type: Number,
   default: 0
 })
-const playerFilterType = defineModel('playerFilterType')
+const playerFilterType = defineModel('playerFilterType', {
+  type: String,
+  default: 'OFF'
+})
 
 const emits = defineEmits<{
   (e: 'change'): void

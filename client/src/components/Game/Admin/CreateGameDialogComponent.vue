@@ -1,9 +1,18 @@
 <template>
   <div>
-    <Button @click="onClickCreateGame"> Create game</Button>
-    <Dialog v-model:visible="showDialog" modal header="Create game"
-      ><div>
-        <AddGameManual @game-added="onGameAdded" mode="CREATE" />
+    <Button @click="onClickCreateGame">
+      Create game
+    </Button>
+    <Dialog
+      v-model:visible="showDialog"
+      modal
+      header="Create game"
+    >
+      <div>
+        <AddGameManual
+          @game-added="onGameAdded"
+          mode="CREATE"
+        />
       </div>
     </Dialog>
   </div>

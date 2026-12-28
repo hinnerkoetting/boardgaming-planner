@@ -4,26 +4,57 @@
     <router-link :to="{ name: 'gameGroup', params: { gameGroupId: gameGroupId } }">To games</router-link>
 
     <h2>
-      <Button @click="onClickPreviousEvents" variant="link">
+      <Button
+        @click="onClickPreviousEvents"
+        variant="link"
+      >
         <i class="pi pi-chevron-circle-left" />
       </Button>
       Events in {{ formatMonth(startTime) }}
-      <Button @click="onClickNextEvents" variant="link">
+      <Button
+        @click="onClickNextEvents"
+        variant="link"
+      >
         <i class="pi pi-chevron-circle-right" />
       </Button>
     </h2>
 
-    <Button @click="showDialog = true" label="Create event" style="margin-top: 8px" />
-    <GamingEventsCollection v-if="gamingEvents.length > 0" :gaming-events="gamingEvents" :game-group-id="gameGroupId" />
+    <Button
+      @click="showDialog = true"
+      label="Create event"
+      style="margin-top: 8px"
+    />
+    <GamingEventsCollection
+      v-if="gamingEvents.length > 0"
+      :gaming-events="gamingEvents"
+      :game-group-id="gameGroupId"
+    />
 
-    <br />
+    <br>
 
-    <Button @click="onClickPreviousEvents" variant="link"> Previous month </Button>
-    <Button @click="onClickNextEvents" variant="link"> Next month </Button>
+    <Button
+      @click="onClickPreviousEvents"
+      variant="link"
+    >
+      Previous month
+    </Button>
+    <Button
+      @click="onClickNextEvents"
+      variant="link"
+    >
+      Next month
+    </Button>
 
-    <Dialog v-model:visible="showDialog" modal header="Create event">
+    <Dialog
+      v-model:visible="showDialog"
+      modal
+      header="Create event"
+    >
       <div>
-        <CreateGamingEventComponent :game-group-id="gameGroupId" @event-created="onEventCreated" />
+        <CreateGamingEventComponent
+          :game-group-id="gameGroupId"
+          @event-created="onEventCreated"
+        />
       </div>
     </Dialog>
   </div>

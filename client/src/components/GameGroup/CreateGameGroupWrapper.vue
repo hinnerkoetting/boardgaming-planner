@@ -1,9 +1,17 @@
 <template>
   <div>
-    <Dialog v-model:visible="dialogVisible" header="Create group">
+    <Dialog
+      v-model:visible="dialogVisible"
+      header="Create group"
+    >
       <AddGameGroupDialogContent @game-group-added="onGameGroupAdded" />
     </Dialog>
-    <Button @click="onClickOpenDialog" class="createButton">Create group</Button>
+    <Button
+      @click="onClickOpenDialog"
+      class="createButton"
+    >
+      Create group
+    </Button>
   </div>
 </template>
 

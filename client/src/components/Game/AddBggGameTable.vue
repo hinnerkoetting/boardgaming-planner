@@ -17,7 +17,8 @@ const props = defineProps({
     required: true
   },
   emptyTableMessage: {
-    type: String
+    type: String,
+    required: true
   }
 })
 
@@ -52,19 +53,32 @@ async function onClickAdd(game: GameInTable) {
 
 <template>
   <div>
-    <DataView :value="gamesInTable" dataKey="id">
+    <DataView
+      :value="gamesInTable"
+      data-key="id"
+    >
       <template #empty>
-        <div>{{ emptyTableMessage }}</div></template
-      >
+        <div>{{ emptyTableMessage }}</div>
+      </template>
       <template #list="slotProps">
-        <div v-for="(item, index) in slotProps.items" :key="index">
+        <div
+          v-for="(item, index) in slotProps.items"
+          :key="index"
+        >
           <div class="row">
             <div>
               {{ item.name }}
             </div>
             <div class="interaction">
-              <Message v-if="item.message" :severity="item.severity"> {{ item.message }} </Message>
-              <Button @click="onClickAdd(item)"> Add </Button>
+              <Message
+                v-if="item.message"
+                :severity="item.severity"
+              >
+                {{ item.message }}
+              </Message>
+              <Button @click="onClickAdd(item)">
+                Add
+              </Button>
             </div>
           </div>
         </div>

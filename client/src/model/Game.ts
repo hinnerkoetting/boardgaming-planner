@@ -1,5 +1,6 @@
 import type { Rating } from './Rating'
 import type { TagModel } from './TagModel'
+import type { Video } from './Video'
 
 export class Game {
   constructor(
@@ -14,8 +15,9 @@ export class Game {
     readonly url: string | undefined,
     readonly recommendedNumberOfPlayers: number[],
     readonly bestNumberOfPlayers: number[],
-    readonly addedToGameGroupDate: number | undefined
-  ) {}
+    readonly addedToGameGroupDate: number | undefined,
+    readonly videos: Video[] = []
+  ) { }
 }
 
 export class AdminGame extends Game {
@@ -90,14 +92,14 @@ export class TagWrapper {
     readonly global: TagInGameGroup[],
     readonly group: TagInGameGroup[],
     readonly player: PlayerTagInGameGroup[]
-  ) {}
+  ) { }
 }
 
 export class TagInGameGroup {
   constructor(
     readonly id: number,
     readonly description: string
-  ) {}
+  ) { }
 }
 
 export class PlayerTagInGameGroup {
@@ -105,5 +107,5 @@ export class PlayerTagInGameGroup {
     readonly id: number,
     readonly description: string,
     readonly playerId: number
-  ) {}
+  ) { }
 }

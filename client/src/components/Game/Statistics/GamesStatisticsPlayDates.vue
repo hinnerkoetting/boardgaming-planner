@@ -73,6 +73,9 @@ function formatDate(date: Date) {
   <div style="width: 100%">
     Last played
 
-    <div style="width: 100%; height: 400px" ref="chart"></div>
+    <div
+      style="width: 100%; height: 400px"
+      ref="chart"
+    />
   </div>
 </template>

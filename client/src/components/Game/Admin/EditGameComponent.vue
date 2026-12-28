@@ -14,7 +14,9 @@ const props = defineProps({
     required: true
   },
   game: {
-    type: Object as PropType<Game>
+    type: Object as PropType<Game | null>,
+    required: false,
+    default: null
   }
 })
 
@@ -30,6 +32,7 @@ const bestPlayers: Ref<string> = ref(props.game?.bestNumberOfPlayers.join(',') |
 const playingTimeMinutes: Ref<string | null> = ref(
   props.game?.playingTimeMinutes?.toString() || null
 )
+const videos = props.game?.videos || []
 
 const errorMessage = ref('')
 
@@ -55,7 +58,8 @@ async function createOrUpdateGame(): Promise<ResponseWrapper<Game>> {
     playingTimeMinutes: Number(playingTimeMinutes.value) || undefined,
     recommendedNumberOfPlayers: recommendedPlayers.value.split(',').map((it) => +it),
     bestNumberOfPlayers: bestPlayers.value.split('').map((it) => +it),
-    addedToGameGroupDate: new Date().getTime()
+    addedToGameGroupDate: new Date().getTime(),
+    videos
   }
   if (props.mode === 'CREATE') {
     return await addGame(game)
@@ -78,49 +82,90 @@ async function createOrUpdateGame(): Promise<ResponseWrapper<Game>> {
 
 <template>
   <div class="wrapper">
-    <Message severity="error" v-if="errorMessage"> {{ errorMessage }} </Message>
+    <Message
+      severity="error"
+      v-if="errorMessage"
+    >
+      {{ errorMessage }}
+    </Message>
     <div class="item">
       Name
-      <InputText name="name" v-model="name" placeholder="Name"></InputText>
+      <InputText
+        name="name"
+        v-model="name"
+        placeholder="Name"
+      />
     </div>
     <div class="item">
       Description
-      <InputText name="description" v-model="description" placeholder="Description"></InputText>
+      <InputText
+        name="description"
+        v-model="description"
+        placeholder="Description"
+      />
     </div>
     <div class="item">
       URL
-      <InputText v-model="url" placeholder="URL"></InputText>
+      <InputText
+        v-model="url"
+        placeholder="URL"
+      />
     </div>
     <div class="item">
       Min. players
-      <InputText v-model="minPlayers" placeholder="Min. players"></InputText>
+      <InputText
+        v-model="minPlayers"
+        placeholder="Min. players"
+      />
     </div>
     <div class="item">
       Max. players
-      <InputText v-model="maxPlayers" placeholder="Max. players"></InputText>
+      <InputText
+        v-model="maxPlayers"
+        placeholder="Max. players"
+      />
     </div>
     <div class="item">
       Recommended players
-      <InputText v-model="recommendedPlayers" placeholder="Rec. players"></InputText>
+      <InputText
+        v-model="recommendedPlayers"
+        placeholder="Rec. players"
+      />
     </div>
     <div class="item">
       Best players
-      <InputText v-model="bestPlayers" placeholder="Best. players"></InputText>
+      <InputText
+        v-model="bestPlayers"
+        placeholder="Best. players"
+      />
     </div>
     <div class="item">
       Playing time (minutes)
-      <InputText v-model="playingTimeMinutes" placeholder="Playing time (minutes"></InputText>
+      <InputText
+        v-model="playingTimeMinutes"
+        placeholder="Playing time (minutes"
+      />
     </div>
     <div class="item">
       Image
-      <InputText name="imageUrl" v-model="imageUrl" placeholder="imageUrl"></InputText>
+      <InputText
+        name="imageUrl"
+        v-model="imageUrl"
+        placeholder="imageUrl"
+      />
     </div>
     <div class="item">
       Thumbnail
-      <InputText name="thumbnailUrl" v-model="thumbnailUrl" placeholder="Thumbnail"></InputText>
+      <InputText
+        name="thumbnailUrl"
+        v-model="thumbnailUrl"
+        placeholder="Thumbnail"
+      />
     </div>
 
-    <Button @click="onClickAddGame">Save</Button>
+    <Button @click="onClickAddGame">
+      Save
+    </Button>
   </div>
 </template>
 

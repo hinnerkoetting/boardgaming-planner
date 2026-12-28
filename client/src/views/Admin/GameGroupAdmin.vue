@@ -1,14 +1,23 @@
 <template>
   <div>
     <h1>Manage gaming group</h1>
-    <DataTable :value="gameGroups" tableStyle="min-width: 50rem">
-      <Column field="name" header="Name"></Column>
+    <DataTable
+      :value="gameGroups"
+      table-style="min-width: 50rem"
+    >
+      <Column
+        field="name"
+        header="Name"
+      />
       <Column header="Actions">
         <template #body="slotProps">
           <Button severity="secondary">
             <RouterLink :to="'/admin/gameGroups/' + slotProps.data.id">Manage players</RouterLink>
           </Button>
-          <Button @click="onClickDelete(slotProps.data.id)" severity="danger">
+          <Button
+            @click="onClickDelete(slotProps.data.id)"
+            severity="danger"
+          >
             Delete group
           </Button>
         </template>

@@ -3,20 +3,50 @@
     <h1>Statistics</h1>
 
     <div class="date-filters">
-      <DatePicker v-model="startDate" placeholder="Start Date" />
-      <DatePicker v-model="endDate" placeholder="End Date" />
+      <DatePicker
+        v-model="startDate"
+        placeholder="Start Date"
+      />
+      <DatePicker
+        v-model="endDate"
+        placeholder="End Date"
+      />
 
-      <Button @click="clearDates" label="Clear Dates" severity="secondary" />
+      <Button
+        @click="clearDates"
+        label="Clear Dates"
+        severity="secondary"
+      />
     </div>
 
-    <PlayedGamesPieChart v-if="gameGroupStatistics" :gameGroupStatistics="gameGroupStatistics" />
-    <GamesStatisticsPlayDates v-if="gameGroupStatistics" :gameGroupStatistics="gameGroupStatistics" />
+    <PlayedGamesPieChart
+      v-if="gameGroupStatistics"
+      :game-group-statistics="gameGroupStatistics"
+    />
+    <GamesStatisticsPlayDates
+      v-if="gameGroupStatistics"
+      :game-group-statistics="gameGroupStatistics"
+    />
 
     <h1>General statistics</h1>
-    <GamesRatingStatistics :games="games" v-if="games.length > 0" />
-    <MyGamesRatingStatistics :games="games" v-if="games.length > 0" />
-    <GamesTagsStatisticsPieCollection :games="games" v-if="games.length > 0" />
-    <Message v-if="errorMessage" severity="error">{{ errorMessage }}</Message>
+    <GamesRatingStatistics
+      :games="games"
+      v-if="games.length > 0"
+    />
+    <MyGamesRatingStatistics
+      :games="games"
+      v-if="games.length > 0"
+    />
+    <GamesTagsStatisticsPieCollection
+      :games="games"
+      v-if="games.length > 0"
+    />
+    <Message
+      v-if="errorMessage"
+      severity="error"
+    >
+      {{ errorMessage }}
+    </Message>
   </div>
 </template>
 

@@ -1,6 +1,11 @@
 <template>
   <h1>{{ game?.name }}</h1>
-  <div><ShowGameDetailsComponent v-if="game" :game="game" /></div>
+  <div>
+    <ShowGameDetailsComponent
+      v-if="game"
+      :game="game"
+    />
+  </div>
 </template>
 
 <script setup lang="ts">

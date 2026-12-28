@@ -1,13 +1,18 @@
 <template>
   <div>
     <h1>Statistics for {{ game?.name }}</h1>
-    <Message v-if="errorMessage" severity="error">{{ errorMessage }}</Message>
+    <Message
+      v-if="errorMessage"
+      severity="error"
+    >
+      {{ errorMessage }}
+    </Message>
     <div class="row">
       <div>Last played</div>
       <div>
         {{
           (gameStatistics?.lastPlayed && formatDate(new Date(gameStatistics.lastPlayed))) ||
-          'Not played yet'
+            'Not played yet'
         }}
       </div>
     </div>
@@ -16,8 +21,14 @@
       <div>{{ gameStatistics?.playedNumberOfTimes || 0 }}</div>
     </div>
     <div class="row">
-      <GamesStatisticsPlayDates v-if="gameStatistics" :gameStatistics="gameStatistics" />
-      <GamesStatisticsPlayers v-if="gameStatistics" :gameStatistics="gameStatistics" />
+      <GamesStatisticsPlayDates
+        v-if="gameStatistics"
+        :game-statistics="gameStatistics"
+      />
+      <GamesStatisticsPlayers
+        v-if="gameStatistics"
+        :game-statistics="gameStatistics"
+      />
     </div>
   </div>
 </template>

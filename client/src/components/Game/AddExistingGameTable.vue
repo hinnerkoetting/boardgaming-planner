@@ -43,18 +43,33 @@ async function onClickAdd(game: GameInTable) {
 
 <template>
   <div>
-    <DataView :value="gamesInTable" data-key="id">
-      <template #empty> <div></div></template>
+    <DataView
+      :value="gamesInTable"
+      data-key="id"
+    >
+      <template #empty>
+        <div />
+      </template>
       <template #list="slotProps">
-        <div v-for="(item, index) in slotProps.items" :key="index">
+        <div
+          v-for="(item, index) in slotProps.items"
+          :key="index"
+        >
           <div class="row">
             <div class="gameDescription">
-              {{ item.name }} <br />
+              {{ item.name }} <br>
               <Image :src="item.thumbnailUrl" />
             </div>
             <div class="interaction">
-              <Message v-if="item.message" :severity="item.severity"> {{ item.message }} </Message>
-              <Button @click="onClickAdd(item)"> Add </Button>
+              <Message
+                v-if="item.message"
+                :severity="item.severity"
+              >
+                {{ item.message }}
+              </Message>
+              <Button @click="onClickAdd(item)">
+                Add
+              </Button>
             </div>
           </div>
         </div>

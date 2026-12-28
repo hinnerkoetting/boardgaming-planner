@@ -1,8 +1,17 @@
 <template>
   <div>
-    <DataTable :value="gamesCopy" tableStyle="min-width: 50rem">
-      <Column field="name" header="Name"></Column>
-      <Column field="thumbnailUrl" header="Thumbnail">
+    <DataTable
+      :value="gamesCopy"
+      table-style="min-width: 50rem"
+    >
+      <Column
+        field="name"
+        header="Name"
+      />
+      <Column
+        field="thumbnailUrl"
+        header="Thumbnail"
+      >
         <template #body="slotProps">
           <Image :src="slotProps.data.thumbnailUrl" />
         </template>
@@ -10,24 +19,62 @@
       <Column header="Actions">
         <template #body="slotProps">
           <div class="actionButtons">
-            <Message v-if="errorMessage" severity="error" class="full-width">{{
-              errorMessage
-            }}</Message>
-            <Button @click="onClickEdit(slotProps.data)" severity="info"> Edit </Button>
-            <Button @click="onClickTags(slotProps.data)" severity="info"> Tags </Button>
-            <Button @click="onClickSync(slotProps.data)" severity="info"> Sync </Button>
-            <Button @click="onClickDelete(slotProps.data)" severity="danger"> Delete </Button>
+            <Message
+              v-if="errorMessage"
+              severity="error"
+              class="full-width"
+            >
+              {{
+                errorMessage
+              }}
+            </Message>
+            <Button
+              @click="onClickEdit(slotProps.data)"
+              severity="info"
+            >
+              Edit
+            </Button>
+            <Button
+              @click="onClickTags(slotProps.data)"
+              severity="info"
+            >
+              Tags
+            </Button>
+            <Button
+              @click="onClickSync(slotProps.data)"
+              severity="info"
+            >
+              Sync
+            </Button>
+            <Button
+              @click="onClickDelete(slotProps.data)"
+              severity="danger"
+            >
+              Delete
+            </Button>
           </div>
         </template>
       </Column>
     </DataTable>
-    <Dialog v-model:visible="showEditDialog" model :header="'Edit ' + editingGame?.name">
-      <EditGameComponent mode="EDIT" :game="editingGame" @game-added="onGameSaved" />
+    <Dialog
+      v-model:visible="showEditDialog"
+      model
+      :header="'Edit ' + editingGame?.name"
+    >
+      <EditGameComponent
+        mode="EDIT"
+        :game="editingGame"
+        @game-added="onGameSaved"
+      />
     </Dialog>
-    <Dialog v-model:visible="showTagsDialog" model :header="'Edit tags for ' + editingGame?.name">
+    <Dialog
+      v-model:visible="showTagsDialog"
+      model
+      :header="'Edit tags for ' + editingGame?.name"
+    >
       <EditTagsInGameComponent
         :game="editingGame!"
-        :allTags="tags"
+        :all-tags="tags"
         :game-tags="editingGame!.globalTags"
       />
     </Dialog>

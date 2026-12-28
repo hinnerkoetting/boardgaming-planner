@@ -1,26 +1,54 @@
 <template>
   <div>
-    <Button @click="openDialog" class="import-button">Import collection from BoardGameGeek <img
+    <Button
+      @click="openDialog"
+      class="import-button"
+    >
+      Import collection from BoardGameGeek <img
         src="https://cf.geekdo-images.com/HZy35cmzmmyV9BarSuk6ug__small/img/gbE7sulIurZE_Tx8EQJXnZSKI6w=/fit-in/200x150/filters:strip_icc()/pic7779581.png"
-        height="28px" /></Button>
+        height="28px"
+      >
+    </Button>
 
-    <Dialog v-model:visible="dialogVisible" header="Import collection from BoardGameGeek" :modal="true">
-
-      <Message severity="info" class="info-message">Importing will add all games that are owned by this user on
+    <Dialog
+      v-model:visible="dialogVisible"
+      header="Import collection from BoardGameGeek"
+      :modal="true"
+    >
+      <Message
+        severity="info"
+        class="info-message"
+      >
+        Importing will add all games that are owned by this user on
         BoardGameGeek to this
-        collection. It will only add games and will not delete any games.</Message>
+        collection. It will only add games and will not delete any games.
+      </Message>
 
-      <InputText v-model="name" placeholder="BGG username" v-on:keyup.enter="importFromBgg" autofocus="true" />
-      <Button @click="importFromBgg" :disabled="syncing">Import</Button>
+      <InputText
+        v-model="name"
+        placeholder="BGG username"
+        @keyup.enter="importFromBgg"
+        autofocus="true"
+      />
+      <Button
+        @click="importFromBgg"
+        :disabled="syncing"
+      >
+        Import
+      </Button>
 
       <div style="position: relative;">
         <ProgressSpinner v-if="syncing" />
       </div>
 
 
-      <Message v-if="errorMessage" severity="error">{{ errorMessage }}</Message>
+      <Message
+        v-if="errorMessage"
+        severity="error"
+      >
+        {{ errorMessage }}
+      </Message>
     </Dialog>
-
   </div>
 </template>
 

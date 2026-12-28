@@ -3,28 +3,66 @@
     <RouterLink to="/">back</RouterLink>
     <h1>Account</h1>
     <div class="meWrapper">
-      <div>Name: <InputText v-model="nameModel" disabled /></div>
-      <Button severity="secondary" @click="onClickChangeName">Update name </Button>
-      <Button severity="secondary" @click="onClickUpdatePassword">Update password </Button>
-      <Button severity="danger" @click="onClickDeleteMe">Delete your account</Button>
+      <div>
+        Name: <InputText
+          v-model="nameModel"
+          disabled
+        />
+      </div>
+      <Button
+        severity="secondary"
+        @click="onClickChangeName"
+      >
+        Update name
+      </Button>
+      <Button
+        severity="secondary"
+        @click="onClickUpdatePassword"
+      >
+        Update password
+      </Button>
+      <Button
+        severity="danger"
+        @click="onClickDeleteMe"
+      >
+        Delete your account
+      </Button>
     </div>
-    <Dialog v-model:visible="nameDialogVisible" modal header="Change name">
+    <Dialog
+      v-model:visible="nameDialogVisible"
+      modal
+      header="Change name"
+    >
       <div class="dialogContent">
         <div class="row">
           <div>Name</div>
           <InputText
             v-model="nameModel"
             class="input"
-            v-on:keyup.enter="onClickSubmitNameChange"
+            @keyup.enter="onClickSubmitNameChange"
             @focus="($event.target as any).select()"
           />
         </div>
-        <Message v-if="nameErrorMessage" severity="error">{{ nameErrorMessage }}</Message>
-        <Button severity="primary" @click="onClickSubmitNameChange">Change </Button>
+        <Message
+          v-if="nameErrorMessage"
+          severity="error"
+        >
+          {{ nameErrorMessage }}
+        </Message>
+        <Button
+          severity="primary"
+          @click="onClickSubmitNameChange"
+        >
+          Change
+        </Button>
       </div>
     </Dialog>
 
-    <Dialog v-model:visible="passwordDialogVisible" modal header="Update password">
+    <Dialog
+      v-model:visible="passwordDialogVisible"
+      modal
+      header="Update password"
+    >
       <div class="dialogContent">
         <div class="row">
           <div>Old</div>
@@ -33,7 +71,7 @@
             v-model="oldPasswordModel"
             autocomplete="current-password"
             class="input"
-            v-on:keyup.enter="onClickSubmitNameChange"
+            @keyup.enter="onClickSubmitNameChange"
           />
         </div>
         <div class="row">
@@ -43,11 +81,21 @@
             v-model="newPasswordModel"
             class="input"
             autocomplete="new-password"
-            v-on:keyup.enter="onClickSubmitPasswordChange"
+            @keyup.enter="onClickSubmitPasswordChange"
           />
         </div>
-        <Message v-if="passwordErrorMessage" severity="error">{{ passwordErrorMessage }}</Message>
-        <Button severity="primary" @click="onClickSubmitPasswordChange">Change </Button>
+        <Message
+          v-if="passwordErrorMessage"
+          severity="error"
+        >
+          {{ passwordErrorMessage }}
+        </Message>
+        <Button
+          severity="primary"
+          @click="onClickSubmitPasswordChange"
+        >
+          Change
+        </Button>
       </div>
     </Dialog>
     <Dialog
@@ -56,11 +104,24 @@
       header="Are you sure to delete your account?"
     >
       <div class="dialogContent">
-        <Message v-if="deleteErrorMessage" severity="error">{{ deleteErrorMessage }}</Message>
-        <Button severity="secondary" @click="onClickCancelDeleteMe">Cancel (keep account) </Button>
-        <br />
-        <Button severity="danger" @click="onClickConfirmDeleteMe"
-          >Confirm deletion (cannot be undone)
+        <Message
+          v-if="deleteErrorMessage"
+          severity="error"
+        >
+          {{ deleteErrorMessage }}
+        </Message>
+        <Button
+          severity="secondary"
+          @click="onClickCancelDeleteMe"
+        >
+          Cancel (keep account)
+        </Button>
+        <br>
+        <Button
+          severity="danger"
+          @click="onClickConfirmDeleteMe"
+        >
+          Confirm deletion (cannot be undone)
         </Button>
       </div>
     </Dialog>

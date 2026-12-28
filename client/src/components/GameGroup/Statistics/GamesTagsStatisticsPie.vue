@@ -58,5 +58,8 @@ function createPieChart(tag: TagAggregation) {
 </script>
 
 <template>
-  <div style="width: 400px; max-width: 100%; height: 300px" ref="chart"></div>
+  <div
+    style="width: 400px; max-width: 100%; height: 300px"
+    ref="chart"
+  />
 </template>

@@ -1,66 +1,153 @@
 <template>
   <div v-if="event">
-    <Button label="Back to calendar" variant="link" @click="onBackToEvents" />
+    <Button
+      label="Back to calendar"
+      variant="link"
+      @click="onBackToEvents"
+    />
 
     <h1>{{ startTime && formatDate(startTime) }}</h1>
-    <div v-if="event.schedule == 'WEEKLY'" class="pi pi-replay">
+    <div
+      v-if="event.schedule == 'WEEKLY'"
+      class="pi pi-replay"
+    >
       <i style="padding-left: 4px">Every week</i>
-      <Button label="Edit single event" severity="secondary" variant="link" @click="editSingleEvent"
-        v-if="isPartOfGroup" />
+      <Button
+        label="Edit single event"
+        severity="secondary"
+        variant="link"
+        @click="editSingleEvent"
+        v-if="isPartOfGroup"
+      />
     </div>
-    <div v-if="event.schedule == 'MONTHLY'" class="pi pi-replay">
+    <div
+      v-if="event.schedule == 'MONTHLY'"
+      class="pi pi-replay"
+    >
       <i style="padding-left: 4px">Every month</i>
-      <Button label="Edit single event" severity="secondary" variant="link" @click="editSingleEvent"
-        v-if="isPartOfGroup" />
+      <Button
+        label="Edit single event"
+        severity="secondary"
+        variant="link"
+        @click="editSingleEvent"
+        v-if="isPartOfGroup"
+      />
     </div>
     <div v-if="event.parentEventId">
       <RouterLink
-        :to="{ name: 'groupGamingEvent', params: { gamingEventId: event.parentEventId, gameGroupId: gameGroupId }, query: { startTime: event.start } }">
+        :to="{ name: 'groupGamingEvent', params: { gamingEventId: event.parentEventId, gameGroupId: gameGroupId }, query: { startTime: event.start } }"
+      >
         To recurring event</RouterLink>
-
     </div>
     <div>
       {{ event.description }}
     </div>
-    <Button label="Edit" severity="secondary" @click="edit" v-if="isPartOfGroup" />
+    <Button
+      label="Edit"
+      severity="secondary"
+      @click="edit"
+      v-if="isPartOfGroup"
+    />
     <h2>Participants:</h2>
 
-    <div v-for="(participant, index) in event.participants" :key="index" class="participant">
+    <div
+      v-for="(participant, index) in event.participants"
+      :key="index"
+      class="participant"
+    >
       {{ participant.participant.name }}
-      <span class="participant-buttons" v-if="isMe(participant.participant.id)">
-        <Message v-if="errorMessage" severity="error">{{ errorMessage }}</Message>
-        <Button :disabled="participant.participationStatus == 'CONFIRMED'" label="Confirm"
-          @click="onConfirmParticipation(participant.participant.id)" />
-        <Button :disabled="participant.participationStatus == 'DECLINED'" label="Decline" severity="warn"
-          @click="onDeclineParticipation(participant.participant.id)" />
-        <Button :disabled="participant.participationStatus == 'MAYBE'" label="Maybe" severity="secondary"
-          @click="onMaybeParticipation(participant.participant.id)" />
+      <span
+        class="participant-buttons"
+        v-if="isMe(participant.participant.id)"
+      >
+        <Message
+          v-if="errorMessage"
+          severity="error"
+        >{{ errorMessage }}</Message>
+        <Button
+          :disabled="participant.participationStatus == 'CONFIRMED'"
+          label="Confirm"
+          @click="onConfirmParticipation(participant.participant.id)"
+        />
+        <Button
+          :disabled="participant.participationStatus == 'DECLINED'"
+          label="Decline"
+          severity="warn"
+          @click="onDeclineParticipation(participant.participant.id)"
+        />
+        <Button
+          :disabled="participant.participationStatus == 'MAYBE'"
+          label="Maybe"
+          severity="secondary"
+          @click="onMaybeParticipation(participant.participant.id)"
+        />
       </span>
-      <span :class="participicationStatusClass(participant.participationStatus)" style="margin-right: 8px" />
+      <span
+        :class="participicationStatusClass(participant.participationStatus)"
+        style="margin-right: 8px"
+      />
     </div>
-    <Button label="Invite missing players" severity="secondary" @click="addMissingPlayers" style="margin-top: 16px"
-      v-if="isPartOfGroup" />
+    <Button
+      label="Invite missing players"
+      severity="secondary"
+      @click="addMissingPlayers"
+      style="margin-top: 16px"
+      v-if="isPartOfGroup"
+    />
 
     <h2>Games:</h2>
 
 
-    <div v-for="(game, index) in event.games" :key="game.game.id" style="margin: 8px">
-      <GameEventGameCard :game="game.game" :game-group-id="gameGroupId" :gameStatus="game.gameStatus"
-        :gameComment="game.comment" :withRateButton="true" :with-tag-button="true"
-        :players="event.participants.map((p) => p.participant)" :gaming-event-id="gamingEventId"
-        :is-part-of-group="isPartOfGroup" @game-removed="onGameRemoved" />
+    <div
+      v-for="(game) in event.games"
+      :key="game.game.id"
+      style="margin: 8px"
+    >
+      <GameEventGameCard
+        :game="game.game"
+        :game-group-id="gameGroupId"
+        :game-status="game.gameStatus"
+        :game-comment="game.comment"
+        :with-rate-button="true"
+        :with-tag-button="true"
+        :players="event.participants.map((p) => p.participant)"
+        :gaming-event-id="gamingEventId"
+        :is-part-of-group="isPartOfGroup"
+        @game-removed="onGameRemoved"
+      />
     </div>
 
-    <h2 class="green" v-if="isPartOfGroup">Add game</h2>
-    <AddGameToGroupComponent @game-added="onGameAdded" ref="addGameComponent" style="margin-bottom: 16px"
-      v-if="isPartOfGroup" />
+    <h2
+      class="green"
+      v-if="isPartOfGroup"
+    >
+      Add game
+    </h2>
+    <AddGameToGroupComponent
+      @game-added="onGameAdded"
+      ref="addGameComponent"
+      style="margin-bottom: 16px"
+      v-if="isPartOfGroup"
+    />
 
-    <Button severity="danger" label="Delete event" @click="onDeleteEvent" style="margin-top: 16px"
-      v-if="isPartOfGroup" />
+    <Button
+      severity="danger"
+      label="Delete event"
+      @click="onDeleteEvent"
+      style="margin-top: 16px"
+      v-if="isPartOfGroup"
+    />
 
-    <Dialog v-model:visible="editEventDialogVisible" modal header="Edit event">
-      <EditGamingEventComponent :game-group-id="gameGroupId" :gaming-event-id="gamingEventId"
-        @event-updated="onEventUpdated" />
+    <Dialog
+      v-model:visible="editEventDialogVisible"
+      modal
+      header="Edit event"
+    >
+      <EditGamingEventComponent
+        :game-group-id="gameGroupId"
+        :gaming-event-id="gamingEventId"
+        @event-updated="onEventUpdated"
+      />
     </Dialog>
   </div>
 </template>

@@ -19,17 +19,38 @@ EventBus.addEventListener('login-status', () => {
 <template>
   <div class="wrapper full-width">
     <div class="box">
-      <img alt="logo" class="logo" src="@/assets/logo-full.png" />
+      <img
+        alt="logo"
+        class="logo"
+        src="@/assets/logo-full.png"
+      >
     </div>
 
     <div class="wrapper2">
-      <LoginComponent v-if="!isLoggedInRef" @logged-in="onLoggedIn" />
-      <RouterLink v-if="!isLoggedInRef" to="register" id="register">Register</RouterLink>
+      <LoginComponent
+        v-if="!isLoggedInRef"
+        @logged-in="onLoggedIn"
+      />
+      <RouterLink
+        v-if="!isLoggedInRef"
+        to="register"
+        id="register"
+      >Register</RouterLink>
       <div>
-        <Button severity="primary" v-if="isLoggedInRef">
-          <RouterLink to="gameGroups" class="light-text">Show groups</RouterLink></Button
-        ><br />
-        <Button severity="secondary" class="margintop" v-if="isLoggedInRef">
+        <Button
+          severity="primary"
+          v-if="isLoggedInRef"
+        >
+          <RouterLink
+            to="gameGroups"
+            class="light-text"
+          >Show groups</RouterLink>
+        </Button><br>
+        <Button
+          severity="secondary"
+          class="margintop"
+          v-if="isLoggedInRef"
+        >
           <RouterLink to="account">Account settings</RouterLink>
         </Button>
       </div>

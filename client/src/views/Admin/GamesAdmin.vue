@@ -2,16 +2,31 @@
   <div>
     <h1>All games</h1>
 
-    <GamesTableAdmin @clickDelete="onClickDelete" @game-edited="onGameEdited" :games="games" />
+    <GamesTableAdmin
+      @click-delete="onClickDelete"
+      @game-edited="onGameEdited"
+      :games="games"
+    />
     <AddGame @game-added="onGameAdded" />
 
-    <Message class="info"
-      >Sync all games from BoardGameGeek. Works only once per day and happens in the background, to
-      not overload BoardGameGeek.</Message
-    >
+    <Message class="info">
+      Sync all games from BoardGameGeek. Works only once per day and happens in the background, to
+      not overload BoardGameGeek.
+    </Message>
 
-    <Message v-if="errorMessage" severity="error" class="full-width">{{ errorMessage }}</Message>
-    <Button severity="warn" @click="syncAllGames">Sync all games</Button>
+    <Message
+      v-if="errorMessage"
+      severity="error"
+      class="full-width"
+    >
+      {{ errorMessage }}
+    </Message>
+    <Button
+      severity="warn"
+      @click="syncAllGames"
+    >
+      Sync all games
+    </Button>
   </div>
 </template>
 

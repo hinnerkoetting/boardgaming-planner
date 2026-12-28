@@ -103,7 +103,7 @@ const router = createRouter({
     {
       path: '/admin/config',
       name: 'adminConfig',
-      component: () => import('../views/Admin/Config.vue')
+      component: () => import('../views/Admin/ConfigComponent.vue')
     }
   ]
 })

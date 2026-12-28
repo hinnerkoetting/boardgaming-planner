@@ -1,9 +1,18 @@
 <template>
   <div>
-    <Button @click="onClickCreateTag"> Create tag</Button>
-    <Dialog v-model:visible="showDialog" modal header="Create Tag"
-      ><div>
-        <EditOrCreateTagComponent v-on:tag-added="onTagAdded" mode="CREATE" />
+    <Button @click="onClickCreateTag">
+      Create tag
+    </Button>
+    <Dialog
+      v-model:visible="showDialog"
+      modal
+      header="Create Tag"
+    >
+      <div>
+        <EditOrCreateTagComponent
+          @tag-added="onTagAdded"
+          mode="CREATE"
+        />
       </div>
     </Dialog>
   </div>

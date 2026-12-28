@@ -1,23 +1,65 @@
 <template>
   <div>
     <h2>{{ game.name }}</h2>
-    <Message v-if="errorMessage" severity="error" class="full-width">{{ errorMessage }}</Message>
+    <Message
+      v-if="errorMessage"
+      severity="error"
+      class="full-width"
+    >
+      {{ errorMessage }}
+    </Message>
     <div class="ratingButtons">
       <div class="ratingStars">
-        <span @click="onClickRating($event)" data-value="2" class="pi pi-star" @mouseover="onMouseOver($event)" />
-        <span @click="onClickRating($event)" data-value="4" class="pi pi-star" @mouseover="onMouseOver($event)" />
-        <span @click="onClickRating($event)" data-value="6" class="pi pi-star" @mouseover="onMouseOver($event)" />
-        <span @click="onClickRating($event)" data-value="8" class="pi pi-star" @mouseover="onMouseOver($event)" />
-        <span @click="onClickRating($event)" data-value="10" class="pi pi-star" @mouseover="onMouseOver($event)" />
+        <span
+          @click="onClickRating($event)"
+          data-value="2"
+          class="pi pi-star"
+          @mouseover="onMouseOver($event)"
+        />
+        <span
+          @click="onClickRating($event)"
+          data-value="4"
+          class="pi pi-star"
+          @mouseover="onMouseOver($event)"
+        />
+        <span
+          @click="onClickRating($event)"
+          data-value="6"
+          class="pi pi-star"
+          @mouseover="onMouseOver($event)"
+        />
+        <span
+          @click="onClickRating($event)"
+          data-value="8"
+          class="pi pi-star"
+          @mouseover="onMouseOver($event)"
+        />
+        <span
+          @click="onClickRating($event)"
+          data-value="10"
+          class="pi pi-star"
+          @mouseover="onMouseOver($event)"
+        />
       </div>
 
-      <Button @click="onClickRating($event)" data-value="0" severity="danger" @mouseover="onMouseOver($event)">
+      <Button
+        @click="onClickRating($event)"
+        data-value="0"
+        severity="danger"
+        @mouseover="onMouseOver($event)"
+      >
         <div class="veto" />
 
         Veto
       </Button>
 
-      <Button severity="secondary" @click="onClickDeleteRating()" class="delete">Forget rating</Button>
+      <Button
+        severity="secondary"
+        @click="onClickDeleteRating()"
+        class="delete"
+      >
+        Forget rating
+      </Button>
     </div>
   </div>
 </template>

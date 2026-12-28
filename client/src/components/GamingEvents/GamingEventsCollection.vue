@@ -1,11 +1,23 @@
 <template>
-  <DataView :value="internGamingEvents" class="collection" dataKey="id">
-    <template #empty> No events exist </template>
+  <DataView
+    :value="internGamingEvents"
+    class="collection"
+    data-key="id"
+  >
+    <template #empty>
+      No events exist
+    </template>
     <template #list="slotProps">
       <div class="grid">
-        <div v-for="(item, index) in slotProps.items" :key="index">
+        <div
+          v-for="(item, index) in slotProps.items"
+          :key="index"
+        >
           <div class="grid-card">
-            <GamingEventCard :event="item" :gameGroupId="gameGroupId" />
+            <GamingEventCard
+              :event="item"
+              :game-group-id="gameGroupId"
+            />
           </div>
         </div>
       </div>

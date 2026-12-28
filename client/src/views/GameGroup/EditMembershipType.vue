@@ -1,11 +1,22 @@
 <template>
   <div>
-    <Select v-model="type" :options="[{ name: GameGroupMemberType.MEMBER, description: memberTypeToString(GameGroupMemberType.MEMBER) },
-    { name: GameGroupMemberType.ADMIN, description: memberTypeToString(GameGroupMemberType.ADMIN) },
-    { name: GameGroupMemberType.OWNER, description: memberTypeToString(GameGroupMemberType.OWNER) }]"
-      optionLabel="description" optionValue="name" />
-    <Button @click="onClickSubmit">Submit</Button>
-    <Message v-if="errorMessage" severity="warn">{{ errorMessage }} </Message>
+    <Select
+      v-model="type"
+      :options="[{ name: GameGroupMemberType.MEMBER, description: memberTypeToString(GameGroupMemberType.MEMBER) },
+                 { name: GameGroupMemberType.ADMIN, description: memberTypeToString(GameGroupMemberType.ADMIN) },
+                 { name: GameGroupMemberType.OWNER, description: memberTypeToString(GameGroupMemberType.OWNER) }]"
+      option-label="description"
+      option-value="name"
+    />
+    <Button @click="onClickSubmit">
+      Submit
+    </Button>
+    <Message
+      v-if="errorMessage"
+      severity="warn"
+    >
+      {{ errorMessage }}
+    </Message>
   </div>
 </template>
 

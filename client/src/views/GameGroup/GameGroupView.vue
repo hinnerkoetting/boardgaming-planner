@@ -1,6 +1,6 @@
 <template>
   <div>
-    <GameGroupComponent :gameGroupId="gameGroupId" />
+    <GameGroupComponent :game-group-id="gameGroupId" />
   </div>
 </template>
 

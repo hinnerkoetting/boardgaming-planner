@@ -10,7 +10,7 @@
     "test:unit": "vitest",
     "build-only": "vite build",
     "type-check": "vue-tsc --build --force",
-    "lint": "eslint . --ext .vue,.js,cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
+    "lint": "eslint . --ext .vue,.js,cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-pattern .gitignore",
     "format": "prettier --write src/"
   },
   "dependencies": {
@@ -24,7 +24,8 @@
     "vuex": "^4.1.0"
   },
   "devDependencies": {
-    "@rushstack/eslint-patch": "^1.16.1",
+    "@eslint/eslintrc": "^3.3.7",
+    "@eslint/js": "^10.0.1",
     "@tsconfig/node20": "^20.1.11",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.12",
@@ -33,7 +34,7 @@
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/test-utils": "^2.6.0",
     "@vue/tsconfig": "^0.9.1",
-    "eslint": "^10.17.0",
+    "eslint": "^10.0.0",
     "eslint-plugin-vue": "^10.14.0",
     "jsdom": "^31.3.0",
     "prettier": "^3.10.3",

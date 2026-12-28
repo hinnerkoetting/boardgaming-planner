@@ -1,14 +1,38 @@
 <template>
-  <div class="filterHeader">Duration <br />(minutes)</div>
+  <div class="filterHeader">
+    Duration <br>(minutes)
+  </div>
   <div class="filterContent durationContent">
-    <InputNumber v-model="duration[0]" showButtons class="durationInput" :min="0" :max="600" :step="10"
-      @update:model-value="filter" />
+    <InputNumber
+      v-model="duration[0]"
+      show-buttons
+      class="durationInput"
+      :min="0"
+      :max="600"
+      :step="10"
+      @update:model-value="filter"
+    />
     to
-    <InputNumber v-model="duration[1]" showButtons class="durationInput" :min="0" :max="600" :step="10"
-      @update:model-value="filter" />
+    <InputNumber
+      v-model="duration[1]"
+      show-buttons
+      class="durationInput"
+      :min="0"
+      :max="600"
+      :step="10"
+      @update:model-value="filter"
+    />
   </div>
   <div class="newLine">
-    <Slider v-model="duration" :step="10" range :max="600" :min="0" class="slider" @update:model-value="filter" />
+    <Slider
+      v-model="duration"
+      :step="10"
+      range
+      :max="600"
+      :min="0"
+      class="slider"
+      @update:model-value="filter"
+    />
   </div>
 </template>
 

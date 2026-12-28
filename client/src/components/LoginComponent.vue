@@ -5,7 +5,7 @@
       name="username"
       placeholder="Name"
       autocomplete="username"
-      v-on:keyup.enter="onStartLogin"
+      @keyup.enter="onStartLogin"
       v-model="loginModel"
       class="full-width"
     />
@@ -14,13 +14,24 @@
       type="password"
       placeholder="Password"
       autocomplete="password"
-      v-on:keyup.enter="onStartLogin"
+      @keyup.enter="onStartLogin"
       v-model="passwordModel"
       class="full-width"
     />
 
-    <Message v-if="errorMessage" severity="error" class="full-width">{{ errorMessage }}</Message>
-    <Button @click="onStartLogin" class="full-width">Login</Button>
+    <Message
+      v-if="errorMessage"
+      severity="error"
+      class="full-width"
+    >
+      {{ errorMessage }}
+    </Message>
+    <Button
+      @click="onStartLogin"
+      class="full-width"
+    >
+      Login
+    </Button>
   </div>
 </template>
 

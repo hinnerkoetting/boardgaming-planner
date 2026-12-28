@@ -1,27 +1,46 @@
 <template>
-  <DataTable :value="players" tableStyle="min-width: 20rem" class="players">
-    <Column field="name" header="Name"></Column>
+  <DataTable
+    :value="players"
+    table-style="min-width: 20rem"
+    class="players"
+  >
+    <Column
+      field="name"
+      header="Name"
+    />
     <Column header="Type">
       <template #body="slotProps">
         {{ memberTypeToString(slotProps.data.type) }}
-        <Button @click="editType(slotProps.data)" severity="info"
-          v-if="(amIGroupOwner() || amIGroupAdmin()) && slotProps.data.type !== GameGroupMemberType.OWNER">
+        <Button
+          @click="editType(slotProps.data)"
+          severity="info"
+          v-if="(amIGroupOwner() || amIGroupAdmin()) && slotProps.data.type !== GameGroupMemberType.OWNER"
+        >
           Edit
         </Button>
       </template>
     </Column>
-    <Column header="Actions" v-if="amIGroupOwner() || amIGroupAdmin()">
+    <Column
+      header="Actions"
+      v-if="amIGroupOwner() || amIGroupAdmin()"
+    >
       <template #body="slotProps">
-        <Button @click="onClickRemovePlayer(slotProps.data.id)" severity="danger"
-          v-if="slotProps.data.id !== getCurrentPlayerId() && slotProps.data.type !== GameGroupMemberType.OWNER">
+        <Button
+          @click="onClickRemovePlayer(slotProps.data.id)"
+          severity="danger"
+          v-if="slotProps.data.id !== getCurrentPlayerId() && slotProps.data.type !== GameGroupMemberType.OWNER"
+        >
           Remove player
         </Button>
       </template>
     </Column>
   </DataTable>
   <Dialog v-model:visible="dialogVisible">
-    <EditMembershipType :membership="selectedPlayer!" :gameGroupId="Number(props.gameGroupId)"
-      @type-changed="onTypeChanged" />
+    <EditMembershipType
+      :membership="selectedPlayer!"
+      :game-group-id="Number(props.gameGroupId)"
+      @type-changed="onTypeChanged"
+    />
   </Dialog>
 </template>
 

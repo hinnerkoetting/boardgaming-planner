@@ -11,13 +11,22 @@ function onGameAdded(params: any) {
 
 <template>
   <div>
-    <h1 class="green">Add new game</h1>
+    <h1 class="green">
+      Add new game
+    </h1>
 
-    <h2 class="green">Add via Boardgamegeek</h2>
+    <h2 class="green">
+      Add via Boardgamegeek
+    </h2>
     <AddGameBgg @game-added="onGameAdded" />
 
-    <h2 class="green">Add game manually</h2>
-    <CreateGameDialogComponent @game-added="onGameAdded" mode="CREATE" />
+    <h2 class="green">
+      Add game manually
+    </h2>
+    <CreateGameDialogComponent
+      @game-added="onGameAdded"
+      mode="CREATE"
+    />
   </div>
 </template>
 

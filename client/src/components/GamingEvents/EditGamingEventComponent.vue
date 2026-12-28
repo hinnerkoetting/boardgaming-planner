@@ -3,7 +3,13 @@
     <div class="grid">
       <div>Start*</div>
       <div>
-        <DatePicker id="datepicker-24h" v-model="start" showTime hourFormat="24" fluid />
+        <DatePicker
+          id="datepicker-24h"
+          v-model="start"
+          show-time
+          hour-format="24"
+          fluid
+        />
       </div>
       <div>
         <label for="regular">Regular event</label>
@@ -16,8 +22,14 @@
           input-id="regular"
           style="margin-bottom: 4px"
         />
-        <span v-if="regular" style="padding-top: 8px; margin-left: 16px">
-          <RadioButtonGroup name="schedule" v-model="schedule">
+        <span
+          v-if="regular"
+          style="padding-top: 8px; margin-left: 16px"
+        >
+          <RadioButtonGroup
+            name="schedule"
+            v-model="schedule"
+          >
             <RadioButton
               value="WEEKLY"
               label="Weekly"
@@ -42,10 +54,18 @@
         <Textarea v-model:model-value="comment" />
       </div>
       <div />
-      <div></div>
+      <div />
     </div>
-    <Message v-if="errorMessage" severity="error">{{ errorMessage }}</Message>
-    <Button label="Update event" @click="onClickUpdateEvent" />
+    <Message
+      v-if="errorMessage"
+      severity="error"
+    >
+      {{ errorMessage }}
+    </Message>
+    <Button
+      label="Update event"
+      @click="onClickUpdateEvent"
+    />
   </div>
 </template>
 

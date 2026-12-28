@@ -1,12 +1,18 @@
 <template>
   <div class="wrapper">
-    <Button @click="onClickShowFilter">{{ filterLabel() }}</Button>
-    <Dialog v-model:visible="showDialog" modal :header="`Filter games (${numberOfVisibleGames})`">
+    <Button @click="onClickShowFilter">
+      {{ filterLabel() }}
+    </Button>
+    <Dialog
+      v-model:visible="showDialog"
+      modal
+      :header="`Filter games (${numberOfVisibleGames})`"
+    >
       <FilterGamesComponent
-        :allGames="allGames"
-        :allTags="allTags"
-        :numberOfPlayersInGroup="numberOfPlayersInGroup"
-        :allPlayers="allPlayers"
+        :all-games="allGames"
+        :all-tags="allTags"
+        :number-of-players-in-group="numberOfPlayersInGroup"
+        :all-players="allPlayers"
         @updated-filter="onFilterUpdated"
         @close="onClickClose"
       />
@@ -37,7 +43,8 @@ const props = defineProps({
     required: true
   },
   numberOfPlayersInGroup: {
-    type: Number
+    type: Number,
+    required: true
   },
   allPlayers: {
     type: Array as PropType<Player[]>,

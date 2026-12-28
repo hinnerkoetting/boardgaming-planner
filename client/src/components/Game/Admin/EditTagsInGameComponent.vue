@@ -1,9 +1,17 @@
 <template>
   <div class="content">
-    <div v-for="tag in tagsSelection" :key="tag.id">
-      <Button :severity="tag.selected ? 'primary' : 'secondary'" @click="onClickToggle(tag)">{{
-        tag.description
-      }}</Button>
+    <div
+      v-for="tag in tagsSelection"
+      :key="tag.id"
+    >
+      <Button
+        :severity="tag.selected ? 'primary' : 'secondary'"
+        @click="onClickToggle(tag)"
+      >
+        {{
+          tag.description
+        }}
+      </Button>
     </div>
   </div>
 </template>

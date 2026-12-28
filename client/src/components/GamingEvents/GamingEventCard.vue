@@ -1,12 +1,18 @@
 <template>
-  <Card @click="onClickCard" :class="cardClasses()">
+  <Card
+    @click="onClickCard"
+    :class="cardClasses()"
+  >
     <template #title>
       <div class="title">
         {{ formatDate(new Date(event.start)) }}
       </div>
     </template>
     <template #content>
-      <div v-if="event.schedule !== 'ONCE'" class="pi pi-replay">
+      <div
+        v-if="event.schedule !== 'ONCE'"
+        class="pi pi-replay"
+      >
         <i style="padding-left: 4px">{{ scheduleDescription(event.schedule) }}</i>
       </div>
       <div>
@@ -17,7 +23,7 @@
         }}
       </div>
       <div>
-        {{event.games.map((game: EventGame) => game.game.name).join('&#183;')}}
+        {{ event.games.map((game: EventGame) => game.game.name).join('&#183;') }}
       </div>
     </template>
   </Card>

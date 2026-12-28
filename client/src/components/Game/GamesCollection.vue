@@ -1,26 +1,56 @@
 <template>
   <div>
-    <DataView :value="games" class="gamesGrid" dataKey="id">
+    <DataView
+      :value="games"
+      class="gamesGrid"
+      data-key="id"
+    >
       <template #list="slotProps">
         <div class="grid">
-          <template v-for="(item, index) in slotProps.items" :key="index">
+          <template
+            v-for="(item, index) in slotProps.items"
+            :key="index"
+          >
             <div class="grid-card">
-              <GameComponent :game="item" :game-group-id="gameGroupId" @game-rating-selected="onClickRate"
-                @game-tag-selected="onClickTag" :withRateButton="withRateButton" :withTagButton="withTagButton"
-                :players="players" :isNew="lastVisitedGameGroup < item.addedToGameGroupDate"
-                @game-delete-selected="onClickRemoveGame" />
+              <GameComponent
+                :game="item"
+                :game-group-id="gameGroupId"
+                @game-rating-selected="onClickRate"
+                @game-tag-selected="onClickTag"
+                :with-rate-button="withRateButton"
+                :with-tag-button="withTagButton"
+                :players="players"
+                :is-new="lastVisitedGameGroup < item.addedToGameGroupDate"
+                @game-delete-selected="onClickRemoveGame"
+              />
             </div>
           </template>
         </div>
       </template>
     </DataView>
 
-    <Dialog v-model:visible="ratingWindowVisible" modal header="Rating">
-      <RatingComponent :game="selectedGame!" :game-group-id="gameGroupId" @game-rated="onGameRated"
-        @game-rating-deleted="onGameRatingDeleted" />
+    <Dialog
+      v-model:visible="ratingWindowVisible"
+      modal
+      header="Rating"
+    >
+      <RatingComponent
+        :game="selectedGame!"
+        :game-group-id="gameGroupId"
+        @game-rated="onGameRated"
+        @game-rating-deleted="onGameRatingDeleted"
+      />
     </Dialog>
-    <Dialog v-model:visible="tagWindowVisible" modal :header="selectedGame?.name">
-      <TagGameInGroupComponent :game="selectedGame!" :game-group-id="gameGroupId" @close="onTagDialogClosed" />
+    <Dialog
+      v-model:visible="tagWindowVisible"
+      modal
+      :header="selectedGame?.name"
+    >
+      <TagGameInGroupComponent
+        :game="selectedGame!"
+        :game-group-id="gameGroupId"
+        @close="onTagDialogClosed"
+      />
     </Dialog>
   </div>
 </template>

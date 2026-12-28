@@ -3,26 +3,44 @@
     <h1>Config</h1>
     <div class="all">
       <h1>All values</h1>
-      <div v-for="(item, index) in config" :key="item.key">
+      <div
+        v-for="(item) in config"
+        :key="item.key"
+      >
         <p>{{ item.key }}: {{ item.value }}</p>
       </div>
-      <Message v-if="errorMessage" severity="error" class="full-width">{{ errorMessage }}</Message>
+      <Message
+        v-if="errorMessage"
+        severity="error"
+        class="full-width"
+      >
+        {{ errorMessage }}
+      </Message>
     </div>
     <div>
       <div>
         <h2>Boardgamegeek Import</h2>
         <div>
           <h3>Languages to import</h3>
-          <InputText v-model="videoLanguages" class="full-width" />
-          <Button @click="updateVideoLanguage()">Update</Button>
+          <InputText
+            v-model="videoLanguages"
+            class="full-width"
+          />
+          <Button @click="updateVideoLanguage()">
+            Update
+          </Button>
         </div>
         <div>
           <h3>Categories to import</h3>
-          <InputText v-model="videoCategories" class="full-width" />
-          <Button @click="updateVideoCategories()">Update</Button>
+          <InputText
+            v-model="videoCategories"
+            class="full-width"
+          />
+          <Button @click="updateVideoCategories()">
+            Update
+          </Button>
         </div>
       </div>
-
     </div>
   </div>
 </template>

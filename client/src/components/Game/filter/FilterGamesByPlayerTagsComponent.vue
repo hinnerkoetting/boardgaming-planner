@@ -1,12 +1,31 @@
 <template>
   <div class="filterContent tagFilterOption">
-    <div v-for="tag in playerTags" :key="tag.id" class="one-filter">
-      <Button :severity="tag.selected === 'FILTER_EVERYONE' ? 'primary' : 'secondary'"
-        @click="onClickFilterEveryone(tag)" class="filterButton">Everyone {{ tag.description }}</Button>
-      <Button :severity="tag.selected === 'FILTER_ANYONE' ? 'primary' : 'secondary'" @click="onClickFilterAnyone(tag)"
-        class="filterButton">Anyone {{ tag.description }}</Button>
-      <Button :severity="tag.selected === 'FILTER_NOBODY' ? 'primary' : 'secondary'" @click="onClickFilterNobody(tag)"
-        class="filterButton">Nobody {{ tag.description }}</Button>
+    <div
+      v-for="tag in playerTags"
+      :key="tag.id"
+      class="one-filter"
+    >
+      <Button
+        :severity="tag.selected === 'FILTER_EVERYONE' ? 'primary' : 'secondary'"
+        @click="onClickFilterEveryone(tag)"
+        class="filterButton"
+      >
+        Everyone {{ tag.description }}
+      </Button>
+      <Button
+        :severity="tag.selected === 'FILTER_ANYONE' ? 'primary' : 'secondary'"
+        @click="onClickFilterAnyone(tag)"
+        class="filterButton"
+      >
+        Anyone {{ tag.description }}
+      </Button>
+      <Button
+        :severity="tag.selected === 'FILTER_NOBODY' ? 'primary' : 'secondary'"
+        @click="onClickFilterNobody(tag)"
+        class="filterButton"
+      >
+        Nobody {{ tag.description }}
+      </Button>
     </div>
   </div>
 </template>

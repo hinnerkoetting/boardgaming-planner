@@ -34,16 +34,39 @@ async function onClickAddGameGroup() {
 
 <template>
   <div class="content">
-    <Message severity="error" v-if="errorMessage"> {{ errorMessage }} </Message>
-    <InputText name="name" v-model="name" placeholder="Name" v-on:keyup.enter="onClickAddGameGroup" /><br />
-    <Select v-model="type"
+    <Message
+      severity="error"
+      v-if="errorMessage"
+    >
+      {{ errorMessage }}
+    </Message>
+    <InputText
+      name="name"
+      v-model="name"
+      placeholder="Name"
+      @keyup.enter="onClickAddGameGroup"
+    /><br>
+    <Select
+      v-model="type"
       :options="[{ name: GameGroupType.PUBLIC, description: 'Public' }, { name: GameGroupType.PRIVATE, description: 'Private' }]"
-      optionLabel="description" optionValue="name" />
+      option-label="description"
+      option-value="name"
+    />
     <div class="checkbox-label">
-      <Checkbox v-model="openForNewPlayers" binary label="Open for new players" inputId="openForNewPlayers" />
+      <Checkbox
+        v-model="openForNewPlayers"
+        binary
+        label="Open for new players"
+        input-id="openForNewPlayers"
+      />
       <label for="openForNewPlayers">Open for new players</label>
     </div>
-    <Button @click="onClickAddGameGroup" class="createButton">Create</Button>
+    <Button
+      @click="onClickAddGameGroup"
+      class="createButton"
+    >
+      Create
+    </Button>
   </div>
 </template>
 

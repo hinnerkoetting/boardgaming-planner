@@ -52,9 +52,12 @@ onMounted(async () => {
 <template>
   <h2>Games by tag</h2>
   <div style="display: flex; flex-wrap: wrap; gap: 16px;">
-    <GamesTagsStatisticsPie :tag-aggregation="tag" v-for="tag in tags" />
+    <GamesTagsStatisticsPie
+      :tag-aggregation="tag" 
+      v-for="tag in tags"
+      :key="tag.tagId"
+    />
   </div>
-
 </template>
 
 <style lang="css" scoped>

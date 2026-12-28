@@ -1,8 +1,10 @@
 <template>
   <div>
     <div v-if="isLoggedInRef">
-      <Menubar :model="items" breakpoint="5000px">
-
+      <Menubar
+        :model="items"
+        breakpoint="5000px"
+      >
         <template #start>
           <div style="width: 100%;">
             <template v-if="selectedGameGroup">

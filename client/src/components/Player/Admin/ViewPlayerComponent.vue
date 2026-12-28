@@ -1,20 +1,32 @@
 <template>
   <div>
     <h2>Roles</h2>
-    <div v-for="role in playerDetails?.roles" :key="role">{{ role }}</div>
-    <Message severity="error" v-if="errorMessage">{{ errorMessage }}</Message>
+    <div
+      v-for="role in playerDetails?.roles"
+      :key="role"
+    >
+      {{ role }}
+    </div>
+    <Message
+      severity="error"
+      v-if="errorMessage"
+    >
+      {{ errorMessage }}
+    </Message>
     <Button
       v-if="playerDetails?.roles.includes('ROLE_ADMIN')"
       severity="danger"
       @click="onClickDemote"
-      >Demote admin</Button
     >
+      Demote admin
+    </Button>
     <Button
       v-if="!playerDetails?.roles.includes('ROLE_ADMIN')"
       severity="info"
       @click="onClickPromote"
-      >Promote admin</Button
     >
+      Promote admin
+    </Button>
   </div>
 </template>
 

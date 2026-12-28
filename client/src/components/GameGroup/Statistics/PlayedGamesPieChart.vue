@@ -69,5 +69,8 @@ function updateChart() {
 </script>
 
 <template>
-  <div style="max-width: 100%; height: 300px" ref="chart"></div>
+  <div
+    style="max-width: 100%; height: 300px"
+    ref="chart"
+  />
 </template>

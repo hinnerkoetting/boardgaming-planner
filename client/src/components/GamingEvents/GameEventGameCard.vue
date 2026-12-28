@@ -2,15 +2,23 @@
   <div class="full-height">
     <Card @click="onClickCard">
       <template #title>
-        <div class="title">{{ game.name }} <span :class="gameStatusClass(gameStatus)"> </span></div>
+        <div class="title">
+          {{ game.name }} <span :class="gameStatusClass(gameStatus)" />
+        </div>
       </template>
       <template #content>
         <div class="content">
           <Image :src="game.thumbnailUrl" />
           {{ gameComment }}
         </div>
-        <span class="gamestatus-buttons" v-if="isPartOfGroup">
-          <Message v-if="errorMessage" severity="error">{{ errorMessage }}</Message>
+        <span
+          class="gamestatus-buttons"
+          v-if="isPartOfGroup"
+        >
+          <Message
+            v-if="errorMessage"
+            severity="error"
+          >{{ errorMessage }}</Message>
           <Button
             :disabled="gameStatus == 'PLAYED'"
             label="Played"
@@ -28,14 +36,23 @@
             severity="secondary"
             @click.stop="onSuggest(game.id!)"
           />
-          <Button label="Delete" severity="danger" @click.stop="onDelete(game.id!)" />
+          <Button
+            label="Delete"
+            severity="danger"
+            @click.stop="onDelete(game.id!)"
+          />
         </span>
         <span v-else>
           {{ gameStatusName(gameStatus) }}
         </span>
       </template>
     </Card>
-    <Dialog v-model:visible="showGameDialog" modal :header="game.name" style="width: 100%">
+    <Dialog
+      v-model:visible="showGameDialog"
+      modal
+      :header="game.name"
+      style="width: 100%"
+    >
       <ShowGameDetailsComponent :game="game" />
     </Dialog>
   </div>
@@ -65,7 +82,7 @@ const props = defineProps({
   },
   gameComment: {
     type: String as PropType<string | null>,
-    required: false
+    required: true
   },
   withRateButton: {
     type: Boolean,

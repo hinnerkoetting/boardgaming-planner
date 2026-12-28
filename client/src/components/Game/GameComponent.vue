@@ -6,59 +6,107 @@
           <div class="title">
             {{ game.name }}
           </div>
-          <span v-if="isNew" class="pi pi-star-fill" style="font-size: 1rem; color: gold; margin-left: 4px"
-            title="NEW"></span>
+          <span
+            v-if="isNew"
+            class="pi pi-star-fill"
+            style="font-size: 1rem; color: gold; margin-left: 4px"
+            title="NEW"
+          />
         </div>
       </template>
       <template #content>
         <div class="content">
           <Image :src="game.thumbnailUrl" />
           <div>
-            <div v-if="game.rating?.existsVeto" class="center-horizontally">
-              <Tag severity="danger">Vetoed</Tag><br />
+            <div
+              v-if="game.rating?.existsVeto"
+              class="center-horizontally"
+            >
+              <Tag severity="danger">
+                Vetoed
+              </Tag><br>
             </div>
-            <div v-if="!!game.rating?.averageRating || !!game.rating?.myRating" class="center-horizontally rating">
+            <div
+              v-if="!!game.rating?.averageRating || !!game.rating?.myRating"
+              class="center-horizontally rating"
+            >
               &nbsp; &Oslash; rating
               <template v-if="game.rating?.averageRating">
-                <span v-for="n in numberOfStars(game.rating?.averageRating)" :key="n" class="pi pi-star-fill"
-                  style="color: gold; font-size: 1rem"></span>
-                <span v-for="n in missingStars(numberOfStars(game.rating?.averageRating))" :key="n" class="pi pi-star"
-                  style="color: black; font-size: 1rem"></span>
+                <span
+                  v-for="n in numberOfStars(game.rating?.averageRating)"
+                  :key="n"
+                  class="pi pi-star-fill"
+                  style="color: gold; font-size: 1rem"
+                />
+                <span
+                  v-for="n in missingStars(numberOfStars(game.rating?.averageRating))"
+                  :key="n"
+                  class="pi pi-star"
+                  style="color: black; font-size: 1rem"
+                />
                 ({{
                   game.rating?.numberOfVotes || '0' }} votes)
               </template>
-              <br />
+              <br>
 
               My rating
               <template v-if="game.rating?.myRating">
-                <span v-for="n in numberOfStars(game.rating?.myRating)" :key="n" class="pi pi-star-fill"
-                  style="color: gold; font-size: 1rem"></span>
-                <span v-for="n in missingStars(numberOfStars(game.rating?.myRating))" :key="n" class="pi pi-star"
-                  style="color: black; font-size: 1rem"></span>
+                <span
+                  v-for="n in numberOfStars(game.rating?.myRating)"
+                  :key="n"
+                  class="pi pi-star-fill"
+                  style="color: gold; font-size: 1rem"
+                />
+                <span
+                  v-for="n in missingStars(numberOfStars(game.rating?.myRating))"
+                  :key="n"
+                  class="pi pi-star"
+                  style="color: black; font-size: 1rem"
+                />
               </template>
-              <span v-else class="missing-rating">
+              <span
+                v-else
+                class="missing-rating"
+              >
                 -
               </span>
-              <br />
-
-
+              <br>
             </div>
-            <div v-if="!game.rating?.averageRating && !game.rating?.myRating" class="center-horizontally">
+            <div
+              v-if="!game.rating?.averageRating && !game.rating?.myRating"
+              class="center-horizontally"
+            >
               Not rated yet
             </div>
-            <div class="center-horizontally buttons" style="margin-top: 8px">
-              <Button style="float: left" v-if="withRateButton"
+            <div
+              class="center-horizontally buttons"
+              style="margin-top: 8px"
+            >
+              <Button
+                style="float: left"
+                v-if="withRateButton"
                 :severity="!!game.rating?.myRating ? 'secondary' : 'primary'"
-                @click.stop="$emit('game-rating-selected', game)">Rate</Button>
+                @click.stop="$emit('game-rating-selected', game)"
+              >
+                Rate
+              </Button>
 
               <!-- Prevent clicks from the splitbutton to be propaged to the card. -->
               <span @click.stop="">
-                <SplitButton :model="menuItems(game)" @click="$emit('game-tag-selected', game)" label="Tag"
-                  severity="secondary" v-if="showDeleteButton()" />
-                <Button @click="$emit('game-tag-selected', game)" label="Tag" severity="secondary"
-                  v-if="!showDeleteButton()">Tag</Button>
+                <SplitButton
+                  :model="menuItems(game)"
+                  @click="$emit('game-tag-selected', game)"
+                  label="Tag"
+                  severity="secondary"
+                  v-if="showDeleteButton()"
+                />
+                <Button
+                  @click="$emit('game-tag-selected', game)"
+                  label="Tag"
+                  severity="secondary"
+                  v-if="!showDeleteButton()"
+                >Tag</Button>
               </span>
-
             </div>
           </div>
           <!-- <div class="center-horizontally" style="margin-top: 8px;">
@@ -67,7 +115,12 @@
         </div>
       </template>
     </Card>
-    <Dialog v-model:visible="showGameDialog" modal :header="game.name" style="width: 100%">
+    <Dialog
+      v-model:visible="showGameDialog"
+      modal
+      :header="game.name"
+      style="width: 100%"
+    >
       <ShowGameDetailsComponent :game="game" />
     </Dialog>
   </div>

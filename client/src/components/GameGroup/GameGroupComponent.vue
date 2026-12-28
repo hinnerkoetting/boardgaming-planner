@@ -1,35 +1,67 @@
 <template>
   <div>
-    <h1 v-if="gameGroup?.type !== GameGroupType.PERSONAL">{{ gameGroup?.name || '' }}</h1>
+    <h1 v-if="gameGroup?.type !== GameGroupType.PERSONAL">
+      {{ gameGroup?.name || '' }}
+    </h1>
 
     <div>
       <span v-if="gameGroup?.type !== GameGroupType.PERSONAL">
-        <Button @click="playerDialogVisible = true" variant="link" class="link">Players</Button>
+        <Button
+          @click="playerDialogVisible = true"
+          variant="link"
+          class="link"
+        >Players</Button>
       </span>
       <span v-if="gameGroup?.type !== GameGroupType.PERSONAL && showSettingsButton()">
         &#183;
       </span>
       <span v-if="showSettingsButton()">
 
-        <Button @click="settingsDialogVisible = true" variant="link" class="link">Settings</Button>
+        <Button
+          @click="settingsDialogVisible = true"
+          variant="link"
+          class="link"
+        >Settings</Button>
       </span>
     </div>
 
     <h2>
       Games
-      <FilterGamesDialog :allTags="tags" :allGames="allGames" :visibleGames="displayedGames" :allPlayers="players"
-        :numberOfPlayersInGroup="players.length" @updatedFilter="onUpdatedFilters" @opened="onDialogOpened" />
+      <FilterGamesDialog
+        :all-tags="tags"
+        :all-games="allGames"
+        :visible-games="displayedGames"
+        :all-players="players"
+        :number-of-players-in-group="players.length"
+        @updated-filter="onUpdatedFilters"
+        @opened="onDialogOpened"
+      />
     </h2>
 
-    <div v-if="isPartOfGroup" class="add-game">
+    <div
+      v-if="isPartOfGroup"
+      class="add-game"
+    >
       <span style="white-space: nowrap;">Add game</span>
-      <AddGameToGroupComponent @game-added="onGameAdded" ref="addGameComponent" />
+      <AddGameToGroupComponent
+        @game-added="onGameAdded"
+        ref="addGameComponent"
+      />
     </div>
 
-    <GamesCollection v-if="displayedGames.length > 0" :games="displayedGames" :game-group-id="gameGroupId"
-      :withRateButton="isPartOfGroup" :withTagButton="isPartOfGroup" @ratingOpened="onDialogOpened"
-      @game-rated="filterAndSort" :players="players" :lastVisitedGameGroup="lastVisitedGameGroup"
-      @game-removed="onGameRemoved" @tag-dialog-closed="filterAndSort" />
+    <GamesCollection
+      v-if="displayedGames.length > 0"
+      :games="displayedGames"
+      :game-group-id="gameGroupId"
+      :with-rate-button="isPartOfGroup"
+      :with-tag-button="isPartOfGroup"
+      @rating-opened="onDialogOpened"
+      @game-rated="filterAndSort"
+      :players="players"
+      :last-visited-game-group="lastVisitedGameGroup"
+      @game-removed="onGameRemoved"
+      @tag-dialog-closed="filterAndSort"
+    />
 
 
     <div v-if="gameGroup?.type === GameGroupType.PERSONAL">
@@ -37,17 +69,43 @@
     </div>
 
     <div class="bottom-buttons">
-      <Button v-if="isPartOfGroup && gameGroup?.type != GameGroupType.PERSONAL" severity="danger"
-        @click="onClickLeaveButton">Leave group</Button>
-      <Button v-if="!isPartOfGroup && gameGroup?.openForNewPlayers" severity="info" @click="onClickJoinButton">Join
-        group</Button>
+      <Button
+        v-if="isPartOfGroup && gameGroup?.type != GameGroupType.PERSONAL"
+        severity="danger"
+        @click="onClickLeaveButton"
+      >
+        Leave group
+      </Button>
+      <Button
+        v-if="!isPartOfGroup && gameGroup?.openForNewPlayers"
+        severity="info"
+        @click="onClickJoinButton"
+      >
+        Join
+        group
+      </Button>
     </div>
 
-    <Dialog v-model:visible="playerDialogVisible" :modal="true" header="Players in group">
-      <PlayersInGroupComponent :players="players" :game-group-id="gameGroupId" @player-removed="onPlayerRemoved" />
+    <Dialog
+      v-model:visible="playerDialogVisible"
+      :modal="true"
+      header="Players in group"
+    >
+      <PlayersInGroupComponent
+        :players="players"
+        :game-group-id="gameGroupId"
+        @player-removed="onPlayerRemoved"
+      />
     </Dialog>
-    <Dialog v-model:visible="settingsDialogVisible" :modal="true" header="Settings">
-      <GameGroupSettingsComponent :game-group="gameGroup!" @game-group-updated="onGroupUpdated" />
+    <Dialog
+      v-model:visible="settingsDialogVisible"
+      :modal="true"
+      header="Settings"
+    >
+      <GameGroupSettingsComponent
+        :game-group="gameGroup!"
+        @game-group-updated="onGroupUpdated"
+      />
     </Dialog>
   </div>
 </template>

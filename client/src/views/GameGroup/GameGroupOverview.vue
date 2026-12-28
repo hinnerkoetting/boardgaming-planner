@@ -2,15 +2,38 @@
   <div class="wrapper">
     <div class="pageContent">
       <h1>My groups</h1>
-      <GameGroupCollection :game-groups="myGameGroups" :with-join-button="false" action-button-text="Open"
-        @onRowClick="onClickOpenGroup" empty-text="Try joining a group or create one below."
-        class="gameGroupCollection" />
+      <GameGroupCollection
+        :game-groups="myGameGroups"
+        :with-join-button="false"
+        action-button-text="Open"
+        @on-row-click="onClickOpenGroup"
+        empty-text="Try joining a group or create one below."
+        class="gameGroupCollection"
+      />
 
-      <h1>Groups <Button @click="onClickLoadButton" severity="secondary">Find others</Button></h1>
-      <GameGroupCollection :game-groups="gameGroups" :with-join-button="true" action-button-text="Join"
-        @onRowClick="onClickOpenGroup" @onClickActionButton="onClickJoinGroup" empty-text="No groups found..."
-        class="gameGroupCollection" />
-      <Message v-if="errorMessage" severity="error">{{ errorMessage }}</Message>
+      <h1>
+        Groups <Button
+          @click="onClickLoadButton"
+          severity="secondary"
+        >
+          Find others
+        </Button>
+      </h1>
+      <GameGroupCollection
+        :game-groups="gameGroups"
+        :with-join-button="true"
+        action-button-text="Join"
+        @on-row-click="onClickOpenGroup"
+        @on-click-action-button="onClickJoinGroup"
+        empty-text="No groups found..."
+        class="gameGroupCollection"
+      />
+      <Message
+        v-if="errorMessage"
+        severity="error"
+      >
+        {{ errorMessage }}
+      </Message>
 
       <CreateGameGroupWrapper @game-group-added="onGameGroupAdded" />
     </div>

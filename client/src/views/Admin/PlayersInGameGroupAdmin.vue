@@ -1,28 +1,47 @@
 <template>
   <div>
     <h1>Players in group {{ gameGroup?.name }}</h1>
-    <DataTable :value="players" tableStyle="min-width: 50rem">
-      <Column field="name" header="Name"></Column>
+    <DataTable
+      :value="players"
+      table-style="min-width: 50rem"
+    >
+      <Column
+        field="name"
+        header="Name"
+      />
       <Column header="Type">
         <template #body="slotProps">
           {{ memberTypeToString(slotProps.data.type) }}
-          <Button @click="editType(slotProps.data)" severity="info">
+          <Button
+            @click="editType(slotProps.data)"
+            severity="info"
+          >
             Edit
           </Button>
         </template>
       </Column>
       <Column header="Actions">
         <template #body="slotProps">
-          <Button @click="onClickRemovePlayer(slotProps.data.id)" severity="danger">
+          <Button
+            @click="onClickRemovePlayer(slotProps.data.id)"
+            severity="danger"
+          >
             Remove player
           </Button>
         </template>
       </Column>
     </DataTable>
-    <Message v-model="errorMessage" v-if="errorMessage" severity="error" />
+    <Message
+      v-model="errorMessage"
+      v-if="errorMessage"
+      severity="error"
+    />
     <Dialog v-model:visible="dialogVisible">
-      <EditMembershipType :membership="selectedPlayer!" :gameGroupId="Number(gameGroup?.id)"
-        @type-changed="onTypeChanged" />
+      <EditMembershipType
+        :membership="selectedPlayer!"
+        :game-group-id="Number(gameGroup?.id)"
+        @type-changed="onTypeChanged"
+      />
     </Dialog>
   </div>
 </template>

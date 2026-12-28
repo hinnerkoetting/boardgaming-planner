@@ -1,12 +1,29 @@
 <template>
-  <DataView :value="gameGroups" class="collection" dataKey="id">
-    <template #empty> {{ emptyText }} </template>
+  <DataView
+    :value="gameGroups"
+    class="collection"
+    data-key="id"
+  >
+    <template #empty>
+      {{ emptyText }}
+    </template>
     <template #list="slotProps">
-      <div v-for="(item, index) in slotProps.items" :key="index">
-        <div class="row" @click="$emit('onRowClick', item)">
+      <div
+        v-for="(item, index) in slotProps.items"
+        :key="index"
+      >
+        <div
+          class="row"
+          @click="$emit('onRowClick', item)"
+        >
           {{ item.name }}
-          <Button @click="$emit('onClickActionButton', item)" v-if="item.openForNewPlayers"> {{ actionButtonText
-            }}</Button>
+          <Button
+            @click="$emit('onClickActionButton', item)"
+            v-if="item.openForNewPlayers"
+          >
+            {{ actionButtonText
+            }}
+          </Button>
         </div>
       </div>
     </template>
@@ -25,7 +42,8 @@ defineProps({
     required: true
   },
   actionButtonText: {
-    type: String
+    type: String,
+    required: true
   },
   emptyText: {
     type: String,

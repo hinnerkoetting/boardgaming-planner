@@ -3,19 +3,34 @@
     <h1>Manage players</h1>
     <DataTable
       :value="players"
-      tableStyle="min-width: 50rem"
+      table-style="min-width: 50rem"
       @row-click="onClickEdit($event)"
-      selectionMode="single"
+      selection-mode="single"
     >
-      <Column field="name" header="Name"></Column>
+      <Column
+        field="name"
+        header="Name"
+      />
       <Column header="Actions">
         <template #body="slotProps">
-          <Button @click="onClickDelete(slotProps.data.id)" severity="danger"> Delete </Button>
+          <Button
+            @click="onClickDelete(slotProps.data.id)"
+            severity="danger"
+          >
+            Delete
+          </Button>
         </template>
       </Column>
     </DataTable>
-    <Dialog v-model:visible="playerDialogVisible" modal :header="'Player ' + selectedPlayer?.name">
-      <ViewPlayerComponent :player="selectedPlayer!" @player-update="onPlayerUpdated" />
+    <Dialog
+      v-model:visible="playerDialogVisible"
+      modal
+      :header="'Player ' + selectedPlayer?.name"
+    >
+      <ViewPlayerComponent
+        :player="selectedPlayer!"
+        @player-update="onPlayerUpdated"
+      />
     </Dialog>
   </div>
 </template>

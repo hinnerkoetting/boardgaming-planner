@@ -1,6 +1,11 @@
 <template>
   <div class="content">
-    <Message severity="error" v-if="errorMessage"> {{ errorMessage }}</Message>
+    <Message
+      severity="error"
+      v-if="errorMessage"
+    >
+      {{ errorMessage }}
+    </Message>
     <InputText
       name="description"
       v-model="description"
@@ -13,8 +18,13 @@
       placeholder="Name from source"
       @keyup.enter="onClickSubmit"
     />
-    <Select v-model="type" :options="options" />
-    <Button @click="onClickSubmit">Submit</Button>
+    <Select
+      v-model="type"
+      :options="options"
+    />
+    <Button @click="onClickSubmit">
+      Submit
+    </Button>
   </div>
 </template>
 
@@ -34,7 +44,9 @@ const props = defineProps({
     required: true
   },
   tag: {
-    type: TagModel
+    type: TagModel,
+    required: false,
+    default: null
   }
 })
 const emit = defineEmits<{

@@ -1,31 +1,60 @@
 <template>
   <div>
     <div class="filterOption">
-      <FilterGamesByPlayersComponent v-model:numberOfPlayers="numberOfPlayers"
-        v-model:playerFilterType="playerFilterType" @change="filter" />
+      <FilterGamesByPlayersComponent
+        v-model:number-of-players="numberOfPlayers"
+        v-model:player-filter-type="playerFilterType"
+        @change="filter"
+      />
     </div>
     <div class="filterOption">
-      <FilterGamesByDurationComponent v-model:duration="duration" @change="filter" />
+      <FilterGamesByDurationComponent
+        v-model:duration="duration"
+        @change="filter"
+      />
     </div>
     <!-- Global and group tags-->
     <div class="filterOption">
-      <FilterGamesByGlobalAndGroupTagsComponent v-model:nonPlayerTags="nonPlayerTags" @change="filter" />
+      <FilterGamesByGlobalAndGroupTagsComponent
+        v-model:non-player-tags="nonPlayerTags"
+        @change="filter"
+      />
     </div>
 
     <!-- Player Tags -->
     <div class="filterOption">
-      <FilterGamesByPlayerTagsComponent v-model:playerTags="playerTags" @change="filter" />
+      <FilterGamesByPlayerTagsComponent
+        v-model:player-tags="playerTags"
+        @change="filter"
+      />
     </div>
 
-    <div class="newLine"></div>
+    <div class="newLine" />
     <div class="align-right">
-      <Checkbox v-model="notRatedYet" binary @change="filter" inputId="notRatedYet"></Checkbox>
+      <Checkbox
+        v-model="notRatedYet"
+        binary
+        @change="filter"
+        input-id="notRatedYet"
+      />
       <label for="notRatedYet">Only unrated games</label>
     </div>
 
     <div class="buttonWrapper">
-      <Button severity="primary" class="confirmButton" @click="onClickConfirm">Confirm</Button>
-      <Button severity="danger" class="resetButton" @click="onClickReset">Reset</Button>
+      <Button
+        severity="primary"
+        class="confirmButton"
+        @click="onClickConfirm"
+      >
+        Confirm
+      </Button>
+      <Button
+        severity="danger"
+        class="resetButton"
+        @click="onClickReset"
+      >
+        Reset
+      </Button>
     </div>
   </div>
 </template>
@@ -58,7 +87,8 @@ const props = defineProps({
     required: true
   },
   numberOfPlayersInGroup: {
-    type: Number
+    type: Number,
+    required: true
   },
   allPlayers: {
     type: Array as PropType<Player[]>,

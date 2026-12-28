@@ -1,18 +1,31 @@
 <template>
   <table>
     <tr>
-      <th></th>
-      <th v-for="(player, index) in props.players" :key="index">
+      <th />
+      <th
+        v-for="(player, index) in props.players"
+        :key="index"
+      >
         {{ player.name }}
       </th>
     </tr>
 
-    <tr v-for="(item, index) in playerTagsDisplay" :key="index">
+    <tr
+      v-for="(item, index) in playerTagsDisplay"
+      :key="index"
+    >
       <td>
         {{ item.description }}
       </td>
-      <td v-for="(playerTag, index) in item.players" :key="index">
-        <i v-if="playerTag.selected" class="pi pi-heart-fill" style="color: red"></i>
+      <td
+        v-for="(playerTag, playerIndex) in item.players"
+        :key="playerIndex"
+      >
+        <i
+          v-if="playerTag.selected"
+          class="pi pi-heart-fill"
+          style="color: red"
+        />
       </td>
     </tr>
   </table>

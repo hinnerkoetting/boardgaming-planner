@@ -6,16 +6,34 @@
     </div>
     <div>
       Type
-      <Select v-model="type"
+      <Select
+        v-model="type"
         :options="[{ name: GameGroupType.PUBLIC, description: 'Public' }, { name: GameGroupType.PRIVATE, description: 'Private' }]"
-        optionLabel="description" optionValue="name" />
+        option-label="description"
+        option-value="name"
+      />
     </div>
     <div>
-      <Checkbox v-model="openForNewPlayers" binary inputId="openForNewPlayers"></Checkbox>
+      <Checkbox
+        v-model="openForNewPlayers"
+        binary
+        input-id="openForNewPlayers"
+      />
       <label for="openForNewPlayers">Open for new players</label>
     </div>
-    <Button @click="onClickEditGameGroup" class="createButton">Save</Button>
-    <Message v-if="errorMessage" severity="error" class="full-width">{{ errorMessage }}</Message>
+    <Button
+      @click="onClickEditGameGroup"
+      class="createButton"
+    >
+      Save
+    </Button>
+    <Message
+      v-if="errorMessage"
+      severity="error"
+      class="full-width"
+    >
+      {{ errorMessage }}
+    </Message>
   </div>
 </template>
 

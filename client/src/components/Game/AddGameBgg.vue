@@ -37,18 +37,28 @@ async function onClickAdd(bggId: number) {
       name="searchTerm"
       v-model="searchTerm"
       placeholder="Searchterm..."
-      v-on:keyup.enter="onClickSearch"
-    ></InputText>
-    <Button @click="onClickSearch">Search</Button>
+      @keyup.enter="onClickSearch"
+    />
+    <Button @click="onClickSearch">
+      Search
+    </Button>
 
-    <DataView :value="bggSearchItems" dataKey="id">
+    <DataView
+      :value="bggSearchItems"
+      data-key="id"
+    >
       <template #list="slotProps">
-        <div v-for="(item, index) in slotProps.items" :key="index">
+        <div
+          v-for="(item, index) in slotProps.items"
+          :key="index"
+        >
           <div class="row">
             <div>
               {{ item.name }}
             </div>
-            <Button @click="onClickAdd(item.id)"> Add </Button>
+            <Button @click="onClickAdd(item.id)">
+              Add
+            </Button>
           </div>
         </div>
       </template>
