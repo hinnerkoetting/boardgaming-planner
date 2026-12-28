@@ -79,6 +79,16 @@
       >
         <RouterLink :to="{ name: 'gameStatistics', params: { gameId: game.id } }">Statistics</RouterLink>
       </div>
+      <div
+        class="row"
+        v-if="game.videos"
+      >
+        <VideoComponent
+          v-for="video in game.videos"
+          :key="video.url"
+          :video="video"
+        />
+      </div>
     </div>
   </div>
 </template>
@@ -88,6 +98,7 @@ import { Game } from '@/model/Game'
 import Button from 'primevue/button'
 import Image from 'primevue/image'
 import { ref, type PropType } from 'vue'
+import VideoComponent from './VideoComponent.vue';
 
 const props = defineProps({
   game: {

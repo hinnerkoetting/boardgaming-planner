@@ -2,6 +2,7 @@ package de.oetting.bgp.game.model;
 
 import de.oetting.bgp.rating.RatingModel;
 
+import java.util.List;
 import java.util.Set;
 
 public class RatedGameModel {
@@ -22,6 +23,7 @@ public class RatedGameModel {
     private Set<Integer> recommendedNumberOfPlayers;
     private Set<Integer> bestNumberOfPlayers;
     private Long addedToGameGroupDate;
+    private List<VideoModel> videos;
 
     public String getImageUrl() {
         return imageUrl;
@@ -133,5 +135,13 @@ public class RatedGameModel {
 
     public void setAddedToGameGroupDate(Long addedToGameGroupDate) {
         this.addedToGameGroupDate = addedToGameGroupDate;
+    }
+
+    public List<VideoModel> getVideos() {
+        return videos;
+    }
+
+    public void setVideos(List<VideoModel> videos) {
+        this.videos = videos;
     }
 }

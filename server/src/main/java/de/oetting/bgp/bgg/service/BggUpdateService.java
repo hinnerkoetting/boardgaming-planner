@@ -249,6 +249,7 @@ public class BggUpdateService {
         game.setBestNumberOfPlayers(getBestNumberOfPlayers(fetchItem));
         game.setRecommendedNumberOfPlayers(getRecommendedNumberOfPlayers(fetchItem));
         findMatchingTags(fetchItem, globalTags)
+                .stream().filter(bggTag -> game.getGlobalTags().stream().noneMatch(existingTag -> existingTag.getImportedSourceName().equals(bggTag.getImportedSourceName())))
                 .forEach(game::addGlobalTag);
         game.getVideos().stream().filter(video -> BGG_SOURCE.equals(video.getSource()))
                 .forEach(videoRepository::delete);

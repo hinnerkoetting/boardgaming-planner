@@ -8,6 +8,7 @@ import de.oetting.bgp.game.model.PlayerTagModel;
 import de.oetting.bgp.game.model.RatedGameModel;
 import de.oetting.bgp.game.model.TagModel;
 import de.oetting.bgp.game.model.TagWrapper;
+import de.oetting.bgp.game.model.VideoConverter;
 import de.oetting.bgp.game.repository.GameRepository;
 import de.oetting.bgp.gamegroup.model.GameGroupMemberModel;
 import de.oetting.bgp.gamegroup.model.GameGroupModel;
@@ -284,6 +285,7 @@ public class GameGroupController {
         ratedGame.setMinPlayers(game.getMinPlayers());
         ratedGame.setUrl(game.getUrl());
         ratedGame.setPlayingTimeMinutes(game.getPlayingTimeMinutes());
+        ratedGame.setVideos(game.getVideos().stream().map(VideoConverter::convert).toList());
         var tagWrapper = new TagWrapper();
         tagWrapper.setGlobal(game.getGlobalTags().stream().map(this::map).toList());
         tagWrapper.setGroup(gameGroupTags.stream()
