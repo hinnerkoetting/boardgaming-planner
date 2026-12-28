@@ -4,8 +4,8 @@ plugins {
 
 node {
     download = true
-    version = "24.22.1"
-    npmVersion = "11.19.1"
+    version = "26.15.1"
+    npmVersion = "12.2.3"
 }
 
 val buildTask = tasks.getByName("npm_run_build") {

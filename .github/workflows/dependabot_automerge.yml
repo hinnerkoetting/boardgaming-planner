@@ -10,15 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'hinnerkoetting/boardgaming-planner'
     steps:
-      - name: Pruefe GH_TOKEN
-        shell: bash
-        run: |
-          if [ -n "${{ secrets.GH_TOKEN }}" ]; then
-          echo "GH_TOKEN is set"
-          else
-          echo "GH_TOKEN is missing"
-          exit 1
-          fi
       - name: Dependabot metadata
         id: metadata
         uses: dependabot/fetch-metadata@d7267f607e9d3fb96fc2fbe83e0af444713e90b7
