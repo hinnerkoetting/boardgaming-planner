@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run type-check && npm run build-only",
+    "build": "npm run type-check && npm run build-only && npm run lint && npm run test:unit",
     "preview": "vite preview",
-    "test:unit": "vitest",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
     "build-only": "vite build",
     "type-check": "vue-tsc --build --force",
     "lint": "eslint . --ext .vue,.js,cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-pattern .gitignore",
