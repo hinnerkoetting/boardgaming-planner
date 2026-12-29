@@ -60,7 +60,7 @@ function filter(): void {
 
 <style lang="css" scoped>
 .durationInput {
-  width: 75px;
+  width: 100px;
 }
 
 .durationContent {
