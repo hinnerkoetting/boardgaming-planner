@@ -52,7 +52,8 @@ export class FilterService {
       this.doesPlayingTimeExludeGame(game, filter) ||
       this.doNonPlayerTagsExcludeGame(game, filter) ||
       this.doPlayerTagsExcludeGame(game, filter, allPlayers) ||
-      this.unratedDoesExcludeGame(game, filter)
+      this.unratedDoesExcludeGame(game, filter) ||
+      this.noVetoesDoesExcludeGame(game, filter)
     )
   }
 
@@ -176,6 +177,13 @@ export class FilterService {
     }
     return !!game.rating.myRating
   }
+
+  private noVetoesDoesExcludeGame(game: RatedGame, filter: FilterGamesSettings): boolean {
+    if (!filter.noVetoes) {
+      return false;
+    }
+    return game.rating.existsVeto;
+  }
 }
 
 export type SelectionType = 'FILTER_WITH' | 'FILTER_WITHOUT' | 'DO_NOT_FILTER'
@@ -209,6 +217,7 @@ export class FilterGamesSettings {
     readonly minPlayingTime: number,
     readonly maxPlayingTime: number,
     readonly playerFilterType: PlayerFilterType,
-    readonly notRatedYet: boolean
+    readonly notRatedYet: boolean,
+    readonly noVetoes: boolean
   ) {}
 }

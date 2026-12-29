@@ -50,7 +50,7 @@
               <br>
 
               My rating
-              <template v-if="game.rating?.myRating">
+              <template v-if="game.rating?.myRating !== undefined">
                 <span
                   v-for="n in numberOfStars(game.rating?.myRating)"
                   :key="n"

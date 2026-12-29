@@ -30,7 +30,16 @@
     </div>
 
     <div class="newLine" />
+    
     <div class="align-right">
+      <Checkbox
+        v-model="noVetoes"
+        binary
+        @change="filter"
+        input-id="noVetoes"
+      />
+      <label for="noVetoes">No vetoes</label>
+      
       <Checkbox
         v-model="notRatedYet"
         binary
@@ -106,7 +115,8 @@ const playerTags: Ref<PlayerTagSelection[]> = ref([])
 const numberOfPlayers: Ref<number | undefined> = ref(props.numberOfPlayersInGroup)
 const duration: Ref<number[]> = ref([10, 300])
 const playerFilterType: Ref<PlayerFilterType> = ref('PLAYABLE')
-const notRatedYet: Ref<boolean> = ref(false)
+const notRatedYet: Ref<boolean> = ref(false);
+const noVetoes: Ref<boolean> = ref(false)
 
 const filterService = new FilterService()
 
@@ -127,6 +137,7 @@ onMounted(async () => {
     duration.value = [settings.minPlayingTime, settings.maxPlayingTime]
     playerFilterType.value = settings.playerFilterType || 'OFF'
     notRatedYet.value = settings.notRatedYet || false
+    noVetoes.value = settings.noVetoes || false
   } else {
     nonPlayerTags.value = createInitialTagSelection(props.allTags)
     playerTags.value = createInitialPlayerTagSelection(props.allTags)
@@ -188,7 +199,8 @@ function filter() {
     minPlayingTime: duration.value[0] as number,
     maxPlayingTime: duration.value[1] as number,
     playerFilterType: playerFilterType.value,
-    notRatedYet: notRatedYet.value
+    notRatedYet: notRatedYet.value,
+    noVetoes: noVetoes.value
   }
   const filteredGames = filterService.filterGames(props.allGames, filterSettings, props.allPlayers)
   emit('updated-filter', filteredGames)
@@ -277,9 +289,11 @@ label {
   margin-left: 8px;
 }
 
+
 .align-right {
   display: flex;
   flex-direction: row;
   justify-content: end;
+  gap: 8px;
 }
 </style>
