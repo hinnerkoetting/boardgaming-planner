@@ -27,22 +27,28 @@
 
     <h2>
       Games
-      <FilterGamesDialog
-        :all-tags="tags"
-        :all-games="allGames"
-        :visible-games="displayedGames"
-        :all-players="players"
-        :number-of-players-in-group="players.length"
-        @updated-filter="onUpdatedFilters"
-        @opened="onDialogOpened"
-      />
+      <div id="sortAndFilter">
+        <FilterGamesDialog
+          :all-tags="tags"
+          :all-games="allGames"
+          :visible-games="displayedGames"
+          :all-players="players"
+          :number-of-players-in-group="players.length"
+          @updated-filter="onUpdatedFilters"
+          @opened="onDialogOpened"
+          id="filter"
+        />
+        <SortGamesComponent        
+          @sort-type-changed="onUpdatedSorter"
+        />
+      </div>
     </h2>
-
+      
     <div
       v-if="isPartOfGroup"
       class="add-game"
-    >
-      <span style="white-space: nowrap;">Add game</span>
+    >    
+      <h2>Add game</h2>      
       <AddGameToGroupComponent
         @game-added="onGameAdded"
         ref="addGameComponent"
@@ -143,6 +149,8 @@ import PlayersInGroupComponent from './PlayersInGroupComponent.vue'
 import { type GameGroupMember } from '@/model/GameGroupMember'
 import GameGroupSettingsComponent from './GameGroupSettingsComponent.vue'
 import { amIGroupAdminOrOwner } from '@/services/GameGroupService'
+import SortGamesComponent from '../Game/sort/SortGamesComponent.vue'
+import { SortService, type SortType } from '@/services/SortService'
 
 const gameGroup: Ref<GameGroup | null> = ref(null)
 const players: Ref<GameGroupMember[]> = ref([])
@@ -163,6 +171,8 @@ const lastVisitedGameGroupStored = localStorage.getItem('gameGroup_visited_' + p
 const lastVisitedGameGroup = ref(
   (lastVisitedGameGroupStored && Number(lastVisitedGameGroupStored)) || 0
 )
+
+const sortService = new SortService();
 
 onMounted(async () => {
   localStorage.setItem('gameGroup_visited_' + props.gameGroupId, new Date().getTime().toString())
@@ -265,19 +275,7 @@ async function onGameAdded(game: Game, callback: (message: EventMessage) => void
 }
 
 function sortGames() {
-  displayedGames.value.sort((game1, game2) => {
-    const difference = (game2.rating.averageRating || 0) - (game1.rating.averageRating || 0)
-    if (difference !== 0) {
-      return difference
-    }
-    // if both games are rated differently, number of votes decided sorting.
-    // If above 5 more votes are better, if below 5, less votes are better.
-    if (game1.rating.averageRating || 0 > 5) {
-      return game2.rating.numberOfVotes - game1.rating.numberOfVotes
-    } else {
-      return game1.rating.numberOfVotes - game2.rating.numberOfVotes
-    }
-  })
+  displayedGames.value = sortService.sortWithStoredSettings(displayedGames.value)
 }
 
 async function onClickLeaveButton() {
@@ -294,6 +292,11 @@ async function onClickJoinButton() {
 
 function onUpdatedFilters(filteredGames: RatedGame[]) {
   displayedGames.value = filteredGames
+  filterAndSort()
+}
+
+function onUpdatedSorter(sortType: SortType) {  
+  sortService.saveSortSettings({ sortType: sortType});
   filterAndSort()
 }
 
@@ -360,14 +363,26 @@ h2 {
 }
 
 .add-game {
-  display: flex;
-  align-items: center;
+
   gap: 8px;
   margin-bottom: 8px;
+  h2 {
+    margin-bottom: 0px;
+  }
 }
 
 .bottom-buttons {
   margin: 16px 0;
   gap: 8px;
+}
+
+#sortAndFilter {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+#filter {
+  height: 100%;
 }
 </style>
