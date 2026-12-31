@@ -258,7 +258,7 @@ async function onGameAdded(game: Game, callback: (message: EventMessage) => void
   const gameGroupGame: RatedGame = {
     ...game,
     rating: {
-      myRating: undefined,
+      myRating: null,
       numberOfVotes: 0,
       averageRating: 0,
       existsVeto: false

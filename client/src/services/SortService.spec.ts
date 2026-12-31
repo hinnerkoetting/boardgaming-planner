@@ -32,7 +32,7 @@ function makeGame(options: {
     playingTimeMinutes,
     undefined,
     new TagWrapper([], [], []),
-    new Rating(undefined, averageRating, numberOfVotes, false),
+    new Rating(null, averageRating !== undefined ? averageRating : null, numberOfVotes, false),
     [],
     [],
     addedToGameGroupDate
@@ -73,7 +73,7 @@ describe('SortService', () => {
     })
   })
 
-  describe('filterWithStoredSettings', () => {
+  describe('sortWithStoredSettings', () => {
     it('returns the original games unchanged when settings are missing', () => {
       const games = [makeGame({ name: 'Beta' }), makeGame({ name: 'Alpha' })]
 
