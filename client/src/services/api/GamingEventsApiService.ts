@@ -21,14 +21,22 @@ export async function fetchGamingEvent(
 
 export async function fetchNextGamingEvents(
   gameGroupId: Number,
-  startTime: Date
+  startTime: Date,
+  endTime: Date | undefined,
+  numberOfEvents: Number | undefined
 ): Promise<GamingEvent[]> {
+  const searchParams = new URLSearchParams({
+      startTime: startTime.getTime().toString() 
+  })
+  if (endTime!== undefined) {
+    searchParams.append('endTime', endTime.getTime().toString())
+  }
+  if (numberOfEvents !== undefined) {
+    searchParams.append('numberOfEvents', numberOfEvents.toString())
+  }
   const response = await authorizedFetch(
     `/api/gameGroup/${gameGroupId}/gamingEvents?` +
-    new URLSearchParams({
-      startTime: startTime.getTime().toString(),
-      number: '50'
-    })
+    searchParams.toString()
   )
   return await response.json()
 }

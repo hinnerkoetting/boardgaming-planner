@@ -37,6 +37,7 @@ import org.springframework.web.bind.annotation.RestController;
 import tools.jackson.databind.JsonNode;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
@@ -76,8 +77,9 @@ public class GamingEventController {
     @GetMapping("/gameGroup/{gameGroupId}/gamingEvents")
     public List<GamingEventModel> listGamingEvents(@PathVariable("gameGroupId") long gameGroupId,
                                                    @RequestParam(name = "startTime", required = false) Long startTime,
-                                                   @RequestParam(name = "number", defaultValue = "5") int number) {
-        var events = findGameEvents(gameGroupId, startTime, number);
+                                                   @RequestParam(name = "endTime", required = false) Long endTime,
+                                                   @RequestParam(name = "numberOfEvents", required = false) Integer numberOfEvents) {
+        var events = findGameEvents(gameGroupId, startTime, endTime, numberOfEvents);
 
         return events.stream()
                 .map(gamingEventModelMapper::map)
@@ -247,14 +249,16 @@ public class GamingEventController {
 
     private List<GamingEventEntity> findGameEvents(long gameGroupId,
                                                    Long startTime,
-                                                   int number) {
-        var startInstant = startTime != null ? Instant.ofEpochMilli(startTime) : Instant.now();
-        var zonedDateTime = ZonedDateTime.ofInstant(startInstant, ZoneOffset.UTC);
+                                                   Long endTime,
+                                                   Integer numberOfEvents) {
+        var number = numberOfEvents != null ? numberOfEvents : startTime != null && endTime != null ? Integer.MAX_VALUE : 5;
+        var startZonedDateTime = ZonedDateTime.ofInstant(startTime != null ? Instant.ofEpochMilli(startTime) : Instant.now(), ZoneOffset.UTC);
+        var endZonedDateTime = endTime != null ? ZonedDateTime.ofInstant(Instant.ofEpochMilli(endTime), ZoneOffset.UTC) : ZonedDateTime.of(LocalDateTime.MAX, ZoneOffset.UTC);
 
         // It's a bit difficult to exactly return the number of requested events if we always want to include recurring events.
         // I think it's good enough for now to just return more, but this needs to be fixed at some point.
         var recurringEvents = gamingEventRepository.findByGameGroupIdAndScheduleIn(gameGroupId, Arrays.asList(Schedule.MONTHLY, Schedule.WEEKLY));
-        var singleEvents = gamingEventRepository.findByGameGroupIdAndScheduleAndStartAfter(gameGroupId, Schedule.ONCE, zonedDateTime, PageRequest.of(0, number, Sort.by("start")));
+        var singleEvents = gamingEventRepository.findByGameGroupIdAndScheduleAndStartAfterAndStartBefore(gameGroupId, Schedule.ONCE, startZonedDateTime, endZonedDateTime, PageRequest.of(0, number, Sort.by("start")));
 
         var result = new ArrayList<>(singleEvents);
         result.addAll(recurringEvents);

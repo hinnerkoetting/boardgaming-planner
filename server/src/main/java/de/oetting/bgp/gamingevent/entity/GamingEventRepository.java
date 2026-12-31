@@ -11,7 +11,7 @@ public interface GamingEventRepository extends CrudRepository<GamingEventEntity,
 
     List<GamingEventEntity> findByGameGroupId(long gameGroupId, Pageable pageable);
 
-    List<GamingEventEntity> findByGameGroupIdAndScheduleAndStartAfter(long gameGroupId, Schedule schedule, ZonedDateTime start, Pageable pageable);
+    List<GamingEventEntity> findByGameGroupIdAndScheduleAndStartAfterAndStartBefore(long gameGroupId, Schedule schedule, ZonedDateTime start, ZonedDateTime end, Pageable pageable);
 
     List<GamingEventEntity> findByGameGroupIdAndScheduleIn(long gameGroupId, List<Schedule> schedules);
 

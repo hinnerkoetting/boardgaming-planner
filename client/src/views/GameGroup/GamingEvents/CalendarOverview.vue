@@ -10,7 +10,15 @@
       >
         <i class="pi pi-chevron-circle-left" />
       </Button>
-      Events in {{ formatMonth(startTime) }}
+      <span v-if="rangeType == 'SMART'">
+        Current events
+      </span>
+      <span v-if="rangeType == 'MONTH'">
+        Events in {{ formatMonth(startTime) }}
+      </span>
+      <span v-if="rangeType == 'WEEK'">
+        Events starting {{ formatWeek(startTime) }}
+      </span>
       <Button
         @click="onClickNextEvents"
         variant="link"
@@ -79,17 +87,43 @@ const gameGroup: Ref<GameGroup | null> = ref(null)
 const gamingEvents: Ref<GamingEvent[]> = ref([])
 const gameGroupId = Number(route.params.gameGroupId)
 let startTime = new Date()
+let endTime: Date | undefined = new Date()
+let numberOfEvents: Number | undefined = 5
+type RangeType = 'MONTH' | 'WEEK' | 'SMART'
+let rangeType: RangeType = 'SMART'
 
 const showDialog = ref(false)
 
 onMounted(async () => {
-  startTime = route.query.startTime
-    ? new Date(parseInt(route.query.startTime as string))
-    : startOfCurrentMonth()
+  if (route.query.startTime) {
+    rangeType = route.query.rangeType as RangeType || 'MONTH'
+  } else {
+    rangeType = route.query.rangeType as RangeType || 'SMART'
+  }
+  
+  startTime = determineStartOfCalendarTime()
+  endTime = determineEndOfCalendarTime(startTime)
+  numberOfEvents = determineNumberOfEvents()
+  
   loadGameGroup(gameGroupId).then((result) => {
     gameGroup.value = result
   })
-  fetchNextGamingEvents(gameGroupId, startTime).then((events) => {
+  fetchNextEvents()
+})
+
+watch(
+  () => route.query.startTime,
+  (newValue) => {
+    if (newValue) {
+      rangeType = route.query.rangeType as RangeType || 'MONTH'
+      startTime = new Date(parseInt(route.query.startTime as string))
+      fetchNextEvents()
+    }
+  }
+)
+
+function fetchNextEvents() {
+  fetchNextGamingEvents(gameGroupId, startTime, endTime, numberOfEvents).then((events) => {
     gamingEvents.value = filterDuplicateEvents(
       events
         .map((e) => expand(e))
@@ -97,24 +131,58 @@ onMounted(async () => {
         .sort((a, b) => a.start - b.start)
     )
   })
-})
+}
 
-watch(
-  () => route.query.startTime,
-  (newValue) => {
-    if (newValue) {
-      startTime = new Date(parseInt(route.query.startTime as string))
-      fetchNextGamingEvents(gameGroupId, startTime).then((events) => {
-        gamingEvents.value = filterDuplicateEvents(
-          events
-            .map((e) => expand(e))
-            .flat()
-            .sort((a, b) => a.start - b.start)
-        )
-      })
-    }
-  }
-)
+function determineStartOfCalendarTime(): Date {
+  if (route.query.startTime) {
+    return new Date(parseInt(route.query.startTime as string))
+  } else {
+    switch (rangeType) {
+      case 'MONTH':
+        return startOfCurrentMonth()
+      case 'WEEK':
+        const date = new Date()
+        const day = date.getDay()
+        const diff = date.getDate() - day + (day === 0 ? -6 : 1) // adjust when day is sunday
+        date.setDate(diff)
+        date.setHours(0, 0, 0, 0)
+        return date
+      case 'SMART':
+        const yesterday = new Date()
+        yesterday.setDate(yesterday.getDate() - 1);
+        return yesterday;
+    }    
+  }  
+}
+
+function determineEndOfCalendarTime(startTime: Date): Date | undefined {  
+  switch (rangeType) {
+    case 'MONTH':
+      const endDate = startOfCurrentMonth();
+      endDate.setMonth(startTime.getMonth() + 1)
+      return endDate      
+    case 'WEEK':
+      const date = new Date(startTime)
+      const day = date.getDay()
+      const diff = date.getDate() - day + (day === 0 ? -6 : 1) // adjust when day is sunday
+      date.setDate(diff + 7)
+      date.setHours(0, 0, 0, 0)
+      return date
+    case 'SMART':
+      return undefined;
+  }    
+}
+
+function determineNumberOfEvents(): Number | undefined {  
+  switch (rangeType) {
+    case 'MONTH':
+      return undefined;   
+    case 'WEEK':
+      return undefined;
+    case 'SMART':
+      return 5;
+  }    
+}
 
 function startOfCurrentMonth(): Date {
   const date = new Date()
@@ -125,6 +193,10 @@ function startOfCurrentMonth(): Date {
 
 function formatMonth(date: Date) {
   return date.toLocaleDateString(undefined, { month: 'long' })
+}
+
+function formatWeek(date: Date) {
+  return date.toLocaleDateString(undefined, { month: 'long', weekday: "long" })
 }
 
 function filterDuplicateEvents(events: GamingEvent[]): GamingEvent[] {
@@ -233,7 +305,8 @@ function onClickPreviousEvents() {
       gameGroupId: gameGroupId
     },
     query: {
-      startTime: decreaseOneMonth(startTime).getTime().toString()
+      startTime: decreaseOneMonth(startTime).getTime().toString(),
+      rangeType: 'MONTH'
     }
   })
 }
@@ -245,7 +318,8 @@ function onClickNextEvents() {
       gameGroupId: gameGroupId
     },
     query: {
-      startTime: increaseOneMonth(startTime).getTime().toString()
+      startTime: increaseOneMonth(startTime).getTime().toString(),
+      rangeType: 'MONTH'
     }
   })
 }
