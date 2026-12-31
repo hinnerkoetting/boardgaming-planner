@@ -53,7 +53,7 @@ function makeGame(
       groupTagIds.map((id) => new TagInGameGroup(id, `Tag ${id}`)),
       playerTagIds.map((id) => new PlayerTagInGameGroup(id, `Tag ${id}`, 1))
     ),
-    new Rating(myRating, undefined, 0, existsVeto),
+    new Rating(myRating !== undefined ? myRating : null, null, 0, existsVeto),
     recommendedNumberOfPlayers,
     bestNumberOfPlayers,
     undefined
