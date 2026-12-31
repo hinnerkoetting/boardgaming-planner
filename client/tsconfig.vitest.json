@@ -8,6 +8,8 @@
     "types": [
       "node",
       "jsdom"
-    ]
+    ],
+    "allowImportingTsExtensions": true,
+    "noEmit": true
   }
 }
