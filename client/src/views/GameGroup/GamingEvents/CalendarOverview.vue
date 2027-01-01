@@ -80,6 +80,7 @@ import { Button, Dialog } from 'primevue'
 import { onMounted, ref, watch, type Ref } from 'vue'
 import { useRoute } from 'vue-router'
 import 'primeicons/primeicons.css'
+import type { n } from 'vue-router/dist/createDataLoader-9945ac22.js'
 
 const route = useRoute()
 
@@ -88,7 +89,7 @@ const gamingEvents: Ref<GamingEvent[]> = ref([])
 const gameGroupId = Number(route.params.gameGroupId)
 let startTime = new Date()
 let endTime: Date | undefined = new Date()
-let numberOfEvents: Number | undefined = 5
+let numberOfEvents: number | undefined = 5
 type RangeType = 'MONTH' | 'WEEK' | 'SMART'
 let rangeType: RangeType = 'SMART'
 
@@ -124,12 +125,17 @@ watch(
 
 function fetchNextEvents() {
   fetchNextGamingEvents(gameGroupId, startTime, endTime, numberOfEvents).then((events) => {
-    gamingEvents.value = filterDuplicateEvents(
+    const nextEvents =filterDuplicateEvents(
       events
         .map((e) => expand(e))
         .flat()
-        .sort((a, b) => a.start - b.start)
+        .sort((a, b) => a.start - b.start)        
     )
+    if (numberOfEvents !== undefined) {
+      gamingEvents.value = nextEvents.slice(0, numberOfEvents)
+    } else {
+      gamingEvents.value = nextEvents
+    }
   })
 }
 
@@ -173,7 +179,7 @@ function determineEndOfCalendarTime(startTime: Date): Date | undefined {
   }    
 }
 
-function determineNumberOfEvents(): Number | undefined {  
+function determineNumberOfEvents(): number | undefined {  
   switch (rangeType) {
     case 'MONTH':
       return undefined;   

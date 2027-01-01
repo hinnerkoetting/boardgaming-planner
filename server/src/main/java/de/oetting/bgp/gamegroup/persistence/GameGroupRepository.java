@@ -19,4 +19,6 @@ public interface GameGroupRepository extends PagingAndSortingRepository<GameGrou
 
     List<GameGroupEntity> findByType(GameGroupType type);
 
+    Optional<GameGroupEntity> findByName(String name);
+
 }

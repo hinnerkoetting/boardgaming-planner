@@ -12,7 +12,7 @@ public class VideoModel {
     private VideoCategory category;
     private String url;
 
-    @JsonBackReference
+    @JsonBackReference("game-video")
     private Game game;
 
     public int getRank() {

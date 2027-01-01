@@ -26,7 +26,7 @@ public class Video {
     private String source;
     @ManyToOne
     @JoinColumn(name = "GAME_ID", nullable = false, updatable = false)
-    @JsonBackReference
+    @JsonBackReference("game-for-video")
     private Game game;
 
     public Long getId() {

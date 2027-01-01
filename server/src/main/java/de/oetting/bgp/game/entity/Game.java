@@ -67,7 +67,7 @@ public class Game {
     private String bestNumberOfPlayers;
 
     @OneToMany(mappedBy = "game")
-    @JsonBackReference
+    @JsonBackReference("game-part-of-groups")
     private Set<Game2GameGroupRelation> gameGroups;
 
     @ManyToMany(fetch = jakarta.persistence.FetchType.EAGER)
@@ -79,7 +79,7 @@ public class Game {
     private Set<TagEntity> globalTags = new HashSet<>();
 
     @OneToMany(mappedBy = "game")
-    @JsonBackReference
+    @JsonBackReference("game-videos")
     private Set<Video> videos = new HashSet<>();
 
     public Long getId() {

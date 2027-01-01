@@ -13,6 +13,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import org.hibernate.validator.constraints.Length;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -27,8 +28,8 @@ public class Player {
     private String name;
 
     @OneToMany(mappedBy = "player")
-    @JsonBackReference
-    private Set<GameGroupMembership> gameGroups;
+    @JsonBackReference("player-groups")
+    private Set<GameGroupMembership> gameGroups = new HashSet<>();
 
     @ManyToOne
     @JoinColumn(name = "GAME_GROUP_ID")
@@ -70,4 +71,7 @@ public class Player {
         this.personalCollection = personalCollection;
     }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
 }
