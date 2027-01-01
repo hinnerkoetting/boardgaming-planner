@@ -29,6 +29,7 @@ public class GamingEventService {
         newEntity.setSchedule(toBeCloned.getSchedule());
         newEntity.setStart(toBeCloned.getStart());
         newEntity.setGameGroup(toBeCloned.getGameGroup());
+        newEntity.setDescription(toBeCloned.getDescription());
         GamingEventEntity savedEntity = gamingEventRepository.save(newEntity);
         savedEntity.setGames(clone(toBeCloned, savedEntity));
         savedEntity.setParticipants(cloneParticipants(toBeCloned, savedEntity));

@@ -272,5 +272,4 @@ public class GamingEventController {
         entity.setParent(model.getParentEventId() != null ? gamingEventRepository.findById(model.getParentEventId()).orElseThrow() : null);
     }
 
-
 }
